@@ -2822,8 +2822,15 @@
       try {
         let rows2d = [];
         if (window.XLSX) {
-          const buf = await file.arrayBuffer();
-          const wb = window.XLSX.read(buf, { type: "array" });
+          const isCsv = file.name.toLowerCase().endsWith(".csv");
+          let wb;
+          if (isCsv) {
+            const text = await file.text();
+            wb = window.XLSX.read(text, { type: "string" });
+          } else {
+            const buf = await file.arrayBuffer();
+            wb = window.XLSX.read(buf, { type: "array" });
+          }
           const firstSheet = wb.Sheets[wb.SheetNames[0]];
           rows2d = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false, defval: "" });
         } else if (file.name.toLowerCase().endsWith(".csv")) {
