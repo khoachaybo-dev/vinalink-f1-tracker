@@ -111,3 +111,37 @@ create policy "vnl_tasks_rw" on public.vnl_tasks
 
 create policy "vnl_supports_rw" on public.vnl_supports
   for all to anon, authenticated using (true) with check (true);
+
+-- Retail Customer Orders Table (Leader-only)
+create table if not exists public.vnl_retail_orders (
+  id text primary key,
+  workspace_id text not null default 'khoa-vinalink-main',
+  buyer_name text not null,
+  product_name text not null,
+  quantity numeric(10,2) not null default 1,
+  total_vnd bigint not null default 0,
+  delivery_status text not null default 'shipping',
+  delivery_address text not null default '',
+  phone text not null default '',
+  delivery_date text not null default '',
+  payment_status text not null default 'unpaid',
+  notes text not null default '',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_vnl_retail_ws_order
+  on public.vnl_retail_orders (workspace_id, sort_order, created_at desc);
+
+create index if not exists idx_vnl_retail_ws_pay
+  on public.vnl_retail_orders (workspace_id, payment_status, delivery_status);
+
+grant select, insert, update, delete on public.vnl_retail_orders to anon, authenticated;
+
+alter table public.vnl_retail_orders enable row level security;
+
+drop policy if exists "vnl_retail_orders_rw" on public.vnl_retail_orders;
+
+create policy "vnl_retail_orders_rw" on public.vnl_retail_orders
+  for all to anon, authenticated using (true) with check (true);
