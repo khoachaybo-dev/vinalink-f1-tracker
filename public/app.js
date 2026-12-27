@@ -77,10 +77,34 @@
     f1TimeframeTab: "all",
     retailSearch: "",
     retailFilter: "all",  // all | unpaid | paid | shipping | delivered | pending
+    // Auth state (Leader Home gate)
+    authStatus: f1Param ? "f1_bypass" : "checking", // checking | signed_out | unauthorized | authorized | f1_bypass
+    authSession: null,
+    authTab: "otp", // otp | password
+    authEmail: "khoachaybo@gmail.com",
+    authOtpSent: false,
+    authMsg: null, // { type: 'info'|'error'|'warn', text: string }
+    googleProviderEnabled: false,
+    showGoogleSetupHint: false,
   };
 
+  let sbAuth = null;
+
+  function getAuthClient() {
+    if (!sbAuth && window.supabase && CFG.supabaseUrl && CFG.supabaseAnonKey) {
+      sbAuth = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+        },
+      });
+    }
+    return sbAuth;
+  }
+
   // ============================================================================
-  // Supabase REST Helpers (Zero Dependency)
+  // Supabase REST Helpers (JWT for Leader · Private Header Token for F1)
   // ============================================================================
   function hasSupabase() {
     return Boolean(CFG.supabaseUrl && CFG.supabaseAnonKey);
@@ -88,10 +112,17 @@
 
   async function sbFetch(path, options = {}) {
     const url = `${CFG.supabaseUrl}/rest/v1/${path}`;
+    const bearer =
+      state.authSession?.access_token
+        ? state.authSession.access_token
+        : CFG.supabaseAnonKey;
     const headers = {
       apikey: CFG.supabaseAnonKey,
-      Authorization: `Bearer ${CFG.supabaseAnonKey}`,
+      Authorization: `Bearer ${bearer}`,
       "Content-Type": "application/json",
+      ...(state.mode === "f1" && state.f1Token
+        ? { "x-vnl-share-token": state.f1Token }
+        : {}),
       ...(options.headers || {}),
     };
     const res = await fetch(url, { ...options, headers });
@@ -576,9 +607,136 @@
       app.innerHTML = renderF1Portal();
     } else {
       document.body.classList.remove("f1-mode");
-      app.innerHTML = renderLeaderDashboard();
+      if (state.authStatus === "checking") {
+        app.innerHTML = `
+          <div class="boot-screen">
+            <div class="boot-spinner"></div>
+            <p>Đang kiểm tra phiên đăng nhập Gmail...</p>
+          </div>
+        `;
+        return;
+      }
+      if (state.authStatus === "signed_out") {
+        app.innerHTML = renderLeaderLoginScreen();
+      } else if (state.authStatus === "unauthorized") {
+        app.innerHTML = renderUnauthorizedScreen();
+      } else {
+        app.innerHTML = renderLeaderDashboard();
+      }
     }
     bindEvents();
+  }
+
+  function renderLeaderLoginScreen() {
+    const msgHtml = state.authMsg
+      ? `<div class="auth-alert ${esc(state.authMsg.type)}">${esc(state.authMsg.text)}</div>`
+      : "";
+
+    return `
+      <div class="auth-page">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="brand-mark">VN</div>
+            <h1 class="auth-title">Đăng nhập Leader</h1>
+            <p class="auth-sub">Chỉ Gmail quản trị (<strong>Anh Khoa</strong>) mới xem được trang Home & Khách bán lẻ.</p>
+          </div>
+
+          <button type="button" class="google-btn" data-action="login-google">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+            </svg>
+            <span>Tiếp tục với Google (Gmail 1 chạm)</span>
+          </button>
+
+          ${
+            state.showGoogleSetupHint
+              ? `<div class="auth-alert warn" style="margin-top:10px">
+                  <strong>Google OAuth chưa bật trên Supabase:</strong> Vào <em>Supabase Dashboard → Authentication → Providers → Google</em> để bật nút 1 chạm. Trong lúc đó, bro có thể đăng nhập Gmail ngay bằng <strong>Link / Mã OTP</strong> hoặc <strong>Mật khẩu</strong> ngay bên dưới!
+                </div>`
+              : ""
+          }
+
+          <div class="auth-divider">hoặc đăng nhập bằng Gmail</div>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab-btn ${state.authTab === "otp" ? "active" : ""}" data-auth-tab="otp">✉️ Mã / Link Gmail</button>
+            <button type="button" class="auth-tab-btn ${state.authTab === "password" ? "active" : ""}" data-auth-tab="password">🔑 Gmail & Mật khẩu</button>
+          </div>
+
+          ${msgHtml}
+
+          ${
+            state.authTab === "otp"
+              ? `
+                <form id="auth-otp-form" class="auth-form" style="margin-top:10px">
+                  <div class="field">
+                    <label>Địa chỉ Gmail Leader</label>
+                    <input class="input" type="email" name="email" required value="${esc(state.authEmail)}" placeholder="khoachaybo@gmail.com" />
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;padding:10px">
+                    ${state.authOtpSent ? "🔄 Gửi lại link / mã về Gmail" : "✉️ Gửi link & mã đăng nhập về Gmail"}
+                  </button>
+                </form>
+
+                ${
+                  state.authOtpSent
+                    ? `
+                      <form id="auth-verify-otp-form" class="auth-form" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)">
+                        <div class="field">
+                          <label>Hoặc nhập mã 6 số trong email vừa nhận</label>
+                          <input class="input mono" name="token" inputmode="numeric" maxlength="8" required placeholder="Nhập mã xác thực..." />
+                        </div>
+                        <button type="submit" class="btn btn-soft" style="width:100%">✅ Xác nhận mã & Vào trang Home</button>
+                      </form>
+                    `
+                    : ""
+                }
+              `
+              : `
+                <form id="auth-password-form" class="auth-form" style="margin-top:10px">
+                  <div class="field">
+                    <label>Địa chỉ Gmail Leader</label>
+                    <input class="input" type="email" name="email" required value="${esc(state.authEmail)}" placeholder="khoachaybo@gmail.com" />
+                  </div>
+                  <div class="field">
+                    <label>Mật khẩu</label>
+                    <input class="input" type="password" name="password" required minlength="6" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" />
+                  </div>
+                  <div style="display:flex;gap:8px">
+                    <button type="submit" data-pw-mode="signin" class="btn btn-primary" style="flex:1;padding:10px">🔐 Đăng nhập</button>
+                    <button type="submit" data-pw-mode="signup" class="btn btn-soft" style="padding:10px" title="Dùng lần đầu nếu Gmail này chưa có mật khẩu">Tạo MK lần đầu</button>
+                  </div>
+                </form>
+              `
+          }
+
+          <div class="f1-notice-box">
+            👋 <strong>Bạn là thành viên F1?</strong><br/>
+            Bạn không cần đăng nhập tại đây — hãy bấm trực tiếp vào <strong>link riêng</strong> mà anh Khoa đã gửi qua Zalo để xem việc cần làm và tick hoàn thành nhé!
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderUnauthorizedScreen() {
+    const email = state.authSession?.user?.email || "tài khoản này";
+    return `
+      <div class="auth-page">
+        <div class="auth-card" style="text-align:center">
+          <div style="font-size:42px;margin-bottom:8px">⛔</div>
+          <h1 class="auth-title">Chưa có quyền xem trang Home</h1>
+          <p class="auth-sub" style="margin:10px 0 18px">
+            Gmail <strong>${esc(email)}</strong> không nằm trong danh sách Leader quản trị.<br/>
+            Nếu bạn là thành viên F1, vui lòng mở <strong>link riêng</strong> anh Khoa gửi qua Zalo!
+          </p>
+          <button type="button" class="btn btn-primary" style="width:100%" data-action="logout">🚪 Đăng xuất & Đổi Gmail khác</button>
+        </div>
+      </div>
+    `;
   }
 
   // ============================================================================
@@ -635,6 +793,11 @@
               <span class="sync-dot"></span>
               ${state.online ? "Cloud Live" : "Lưu cục bộ"}
             </span>
+            ${
+              state.authSession?.user?.email
+                ? `<span class="user-email-pill" title="Đang đăng nhập Leader: ${esc(state.authSession.user.email)}">✉️ ${esc(state.authSession.user.email)}</span>`
+                : ""
+            }
             <button class="btn btn-sm" data-action="refresh" title="Làm mới dữ liệu từ Cloud">🔄 Làm mới</button>
             <button class="btn btn-sm" data-action="open-ledger">📊 Sổ công nợ F1</button>
             <button class="btn btn-sm" data-action="open-settings">⚙️ Mốc CV & Link</button>
@@ -643,6 +806,8 @@
                 ? `<button class="btn btn-primary btn-sm" data-action="open-add-retail">+ Thêm đơn lẻ</button>`
                 : `<button class="btn btn-primary btn-sm" data-action="open-add-member">+ Thêm F1</button>`
             }
+            <button class="btn btn-ghost btn-sm" data-action="open-set-password" title="Đặt hoặc đổi mật khẩu đăng nhập nhanh">🔑</button>
+            <button class="btn btn-danger-soft btn-sm" data-action="logout" title="Đăng xuất khỏi trang Leader">🚪 Thoát</button>
           </div>
         </div>
       </header>
@@ -2199,8 +2364,154 @@
           render();
           return;
         }
+        if (action === "login-google") {
+          const client = getAuthClient();
+          if (!client) {
+            state.authMsg = { type: "error", text: "Không tải được thư viện Supabase Auth." };
+            render();
+            return;
+          }
+          if (!state.googleProviderEnabled) {
+            state.showGoogleSetupHint = true;
+            render();
+            return;
+          }
+          const redirectTo = `${window.location.origin}${window.location.pathname}`;
+          const { error } = await client.auth.signInWithOAuth({
+            provider: "google",
+            options: { redirectTo },
+          });
+          if (error) {
+            state.showGoogleSetupHint = true;
+            state.authMsg = { type: "error", text: error.message };
+            render();
+          }
+          return;
+        }
+        if (action === "logout") {
+          const client = getAuthClient();
+          if (client) await client.auth.signOut();
+          state.authSession = null;
+          state.authStatus = "signed_out";
+          state.members = [];
+          state.tasks = [];
+          state.supports = [];
+          state.retailOrders = [];
+          state.authMsg = { type: "info", text: "Đã đăng xuất an toàn." };
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (_) {}
+          render();
+          return;
+        }
+        if (action === "open-set-password") {
+          openSetPasswordModal();
+          return;
+        }
       };
     });
+
+    // Auth Login Tabs & Forms
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+      btn.onclick = () => {
+        state.authTab = btn.dataset.authTab;
+        state.authMsg = null;
+        render();
+      };
+    });
+
+    const otpForm = document.getElementById("auth-otp-form");
+    if (otpForm) {
+      otpForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const client = getAuthClient();
+        if (!client) return;
+        const email = String(new FormData(otpForm).get("email") || "").trim().toLowerCase();
+        state.authEmail = email;
+        state.authMsg = { type: "info", text: "Đang gửi email đăng nhập..." };
+        render();
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const { error } = await client.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: redirectTo },
+        });
+        if (error) {
+          state.authMsg = { type: "error", text: `Không gửi được email: ${error.message}` };
+        } else {
+          state.authOtpSent = true;
+          state.authMsg = {
+            type: "info",
+            text: `✅ Đã gửi link / mã đăng nhập tới ${email}! Bro mở hộp thư Gmail (kiểm tra cả mục Quảng cáo/Spam) bấm vào link hoặc nhập mã xác thực bên dưới.`,
+          };
+        }
+        render();
+      };
+    }
+
+    const verifyOtpForm = document.getElementById("auth-verify-otp-form");
+    if (verifyOtpForm) {
+      verifyOtpForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const client = getAuthClient();
+        if (!client) return;
+        const token = String(new FormData(verifyOtpForm).get("token") || "").trim();
+        const { data, error } = await client.auth.verifyOtp({
+          email: state.authEmail,
+          token,
+          type: "email",
+        });
+        if (error) {
+          state.authMsg = { type: "error", text: `Mã chưa đúng hoặc đã hết hạn: ${error.message}` };
+          render();
+        } else if (data?.session) {
+          await handleLeaderSession(data.session);
+        }
+      };
+    }
+
+    const pwForm = document.getElementById("auth-password-form");
+    if (pwForm) {
+      pwForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const client = getAuthClient();
+        if (!client) return;
+        const mode = e.submitter?.dataset?.pwMode || "signin";
+        const fd = new FormData(pwForm);
+        const email = String(fd.get("email") || "").trim().toLowerCase();
+        const password = String(fd.get("password") || "");
+        state.authEmail = email;
+
+        if (mode === "signup") {
+          const redirectTo = `${window.location.origin}${window.location.pathname}`;
+          const { data, error } = await client.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: redirectTo },
+          });
+          if (error) {
+            state.authMsg = { type: "error", text: error.message };
+            render();
+          } else if (data?.session) {
+            await handleLeaderSession(data.session);
+          } else {
+            state.authMsg = {
+              type: "info",
+              text: `✅ Đã tạo mật khẩu cho ${email}! Mở Gmail bấm link xác nhận 1 lần duy nhất rồi đăng nhập lại nhé.`,
+            };
+            render();
+          }
+        } else {
+          const { data, error } = await client.auth.signInWithPassword({ email, password });
+          if (error) {
+            state.authMsg = {
+              type: "error",
+              text: `Đăng nhập thất bại: ${error.message}. (Nếu lần đầu dùng mật khẩu, bấm nút "Tạo MK lần đầu" bên cạnh nhé!)`,
+            };
+            render();
+          } else if (data?.session) {
+            await handleLeaderSession(data.session);
+          }
+        }
+      };
+    }
 
     // Main Leader Tab Switcher
     document.querySelectorAll("[data-leader-tab]").forEach((btn) => {
@@ -3001,13 +3312,128 @@
     }
   }
 
+  function openSetPasswordModal() {
+    openModal(`
+      <div class="modal-header">
+        <h3 class="modal-title">🔑 Đặt / Đổi mật khẩu đăng nhập nhanh</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal>✕</button>
+      </div>
+      <form id="modal-set-pw-form">
+        <div class="modal-body">
+          <p style="margin:0;font-size:13px;color:var(--text-secondary)">
+            Tài khoản: <strong>${esc(state.authSession?.user?.email || "")}</strong>.<br/>
+            Đặt mật khẩu giúp lần sau đăng nhập trên máy khác nhanh hơn mà không cần chờ mở Gmail lấy link.
+          </p>
+          <div class="field">
+            <label>Mật khẩu mới (tối thiểu 6 ký tự)</label>
+            <input class="input" type="password" name="password" required minlength="6" placeholder="Nhập mật khẩu mới..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal>Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu mật khẩu</button>
+        </div>
+      </form>
+    `);
+
+    const form = document.getElementById("modal-set-pw-form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const client = getAuthClient();
+      if (!client) return;
+      const password = String(new FormData(form).get("password") || "");
+      const { error } = await client.auth.updateUser({ password });
+      if (error) {
+        showToast("Lỗi đặt mật khẩu: " + error.message, "error");
+      } else {
+        closeModal();
+        showToast("✅ Đã lưu mật khẩu đăng nhập mới!", "success");
+      }
+    };
+  }
+
+  async function checkGoogleProvider() {
+    try {
+      const res = await fetch(`${CFG.supabaseUrl}/auth/v1/settings`, {
+        headers: { apikey: CFG.supabaseAnonKey },
+      });
+      if (res.ok) {
+        const d = await res.json();
+        state.googleProviderEnabled = Boolean(d?.external?.google);
+      }
+    } catch (_) {}
+  }
+
+  async function handleLeaderSession(session) {
+    state.authSession = session || null;
+    if (!session) {
+      state.authStatus = "signed_out";
+      state.loading = false;
+      render();
+      return;
+    }
+
+    try {
+      const rows = await sbFetch("vnl_admins?select=email");
+      if (Array.isArray(rows) && rows.length > 0) {
+        state.authStatus = "authorized";
+        state.authMsg = null;
+        await loadData(false);
+      } else {
+        state.authStatus = "unauthorized";
+        state.loading = false;
+        render();
+      }
+    } catch (err) {
+      console.error("Admin verification failed:", err);
+      state.authStatus = "unauthorized";
+      state.loading = false;
+      render();
+    }
+  }
+
+  async function boot() {
+    if (state.mode === "f1") {
+      // F1 individual link: NO login required, token-scoped access via x-vnl-share-token
+      await loadData(false);
+      return;
+    }
+
+    // Leader Home mode: Require authorized Gmail login
+    const client = getAuthClient();
+    await checkGoogleProvider();
+    if (!client) {
+      state.authStatus = "signed_out";
+      state.authMsg = { type: "error", text: "Không khởi tạo được Supabase Auth. Vui lòng tải lại trang." };
+      render();
+      return;
+    }
+
+    const { data } = await client.auth.getSession();
+    await handleLeaderSession(data?.session || null);
+
+    client.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        if (state.authStatus !== "authorized" || !state.authSession) {
+          await handleLeaderSession(session);
+        } else {
+          state.authSession = session;
+        }
+      } else if (event === "SIGNED_OUT") {
+        state.authSession = null;
+        state.authStatus = "signed_out";
+        render();
+      }
+    });
+  }
+
   // Boot + Periodic Background Sync
-  loadData(false);
+  boot();
   setInterval(() => {
-    // Only auto-refresh when no modal is open and user isn't typing in a textarea/input
     const modalOpen = !document.getElementById("modal-root")?.classList.contains("hidden");
     const activeTag = document.activeElement?.tagName;
-    if (!modalOpen && activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+    const canRefresh = state.mode === "f1" || state.authStatus === "authorized";
+    if (canRefresh && !modalOpen && activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
       loadData(true);
     }
   }, 20000);
