@@ -47,6 +47,7 @@
     members: [],
     tasks: [],
     supports: [],
+    retailOrders: [],
   };
 
   // Application State
@@ -57,6 +58,7 @@
 
   const state = {
     mode: f1Param ? "f1" : "leader",
+    leaderTab: "f1", // f1 | retail
     f1Id: f1Param || null,
     f1Token: tokenParam || null,
     isPreview,
@@ -67,11 +69,14 @@
     members: [],
     tasks: [],
     supports: [],
+    retailOrders: [],
     selectedMemberId: null,
     searchQuery: "",
     sidebarFilter: "all", // all | pending_today | has_support
     timeframeTab: "all",  // all | today | tomorrow | next_week | later
     f1TimeframeTab: "all",
+    retailSearch: "",
+    retailFilter: "all",  // all | unpaid | paid | shipping | delivered | pending
   };
 
   // ============================================================================
@@ -108,6 +113,7 @@
           members: state.members,
           tasks: state.tasks,
           supports: state.supports,
+          retailOrders: state.retailOrders,
         })
       );
     } catch (_) {}
@@ -160,16 +166,18 @@
           render();
           return;
         } else {
-          const [settingsRows, memberRows, taskRows, supportRows] = await Promise.all([
+          const [settingsRows, memberRows, taskRows, supportRows, retailRows] = await Promise.all([
             sbFetch(`vnl_settings?workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}&select=*`),
             sbFetch(`vnl_members?workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}&order=sort_order.asc,created_at.asc&select=*`),
             sbFetch(`vnl_tasks?workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}&order=sort_order.asc,created_at.asc&select=*`),
             sbFetch(`vnl_supports?workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}&order=created_at.asc&select=*`),
+            sbFetch(`vnl_retail_orders?workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}&order=sort_order.asc,created_at.asc&select=*`).catch(() => []),
           ]);
           if (settingsRows && settingsRows[0]) state.settings = settingsRows[0];
           state.members = memberRows || [];
           state.tasks = taskRows || [];
           state.supports = supportRows || [];
+          state.retailOrders = retailRows || [];
           if (!state.selectedMemberId || !state.members.some((m) => m.id === state.selectedMemberId)) {
             state.selectedMemberId = state.members[0]?.id || null;
           }
@@ -204,6 +212,7 @@
       state.members = cached.members || [];
       state.tasks = cached.tasks || [];
       state.supports = cached.supports || [];
+      state.retailOrders = cached.retailOrders || [];
       if (!state.selectedMemberId || !state.members.some((m) => m.id === state.selectedMemberId)) {
         state.selectedMemberId = state.members[0]?.id || null;
       }
@@ -230,6 +239,23 @@
       console.error(e);
       state.online = false;
       showToast("Đã lưu cục bộ (chưa đồng bộ được Cloud)", "error");
+    }
+  }
+
+  async function persistBatchInsert(table, rows) {
+    saveLocalCache();
+    if (!hasSupabase() || !rows.length) return;
+    try {
+      await sbFetch(table, {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify(rows),
+      });
+      state.online = true;
+    } catch (e) {
+      console.error(e);
+      state.online = false;
+      showToast("Đã lưu cục bộ (lỗi đồng bộ hàng loạt lên Cloud)", "error");
     }
   }
 
@@ -592,6 +618,7 @@
     });
 
     const selected = state.members.find((m) => m.id === state.selectedMemberId) || state.members[0] || null;
+    const unpaidRetailCount = state.retailOrders.filter((r) => r.payment_status !== "paid").length;
 
     return `
       <header class="topbar">
@@ -600,7 +627,7 @@
             <div class="brand-mark">VN</div>
             <div>
               <h1 class="brand-title">${esc(state.settings.project_name || "Dự án Vinalink — Đội nhóm F1")}</h1>
-              <p class="brand-sub">Leader: <strong>${esc(state.settings.leader_name || "Anh Khoa")}</strong> · To-Do từng F1, Điểm CV (Đồng/Bạc/Vàng) & Sổ hỗ trợ</p>
+              <p class="brand-sub">Leader: <strong>${esc(state.settings.leader_name || "Anh Khoa")}</strong> · Quản lý F1, Điểm CV, Sổ hỗ trợ & Khách bán lẻ</p>
             </div>
           </div>
           <div class="topbar-actions">
@@ -609,14 +636,44 @@
               ${state.online ? "Cloud Live" : "Lưu cục bộ"}
             </span>
             <button class="btn btn-sm" data-action="refresh" title="Làm mới dữ liệu từ Cloud">🔄 Làm mới</button>
-            <button class="btn btn-sm" data-action="open-ledger">📊 Sổ công nợ</button>
+            <button class="btn btn-sm" data-action="open-ledger">📊 Sổ công nợ F1</button>
             <button class="btn btn-sm" data-action="open-settings">⚙️ Mốc CV & Link</button>
-            <button class="btn btn-primary btn-sm" data-action="open-add-member">+ Thêm F1</button>
+            ${
+              state.leaderTab === "retail"
+                ? `<button class="btn btn-primary btn-sm" data-action="open-add-retail">+ Thêm đơn lẻ</button>`
+                : `<button class="btn btn-primary btn-sm" data-action="open-add-member">+ Thêm F1</button>`
+            }
           </div>
         </div>
       </header>
 
       <main class="container">
+        <!-- Main Section Switcher (F1 Team vs Retail Customers) -->
+        <div class="main-nav-bar">
+          <div class="main-tabs" role="tablist">
+            <button class="main-tab-btn ${state.leaderTab === "f1" ? "active" : ""}" data-leader-tab="f1" role="tab">
+              👥 Đội nhóm F1 <span class="tf-count">${totalMembers}</span>
+            </button>
+            <button class="main-tab-btn ${state.leaderTab === "retail" ? "active" : ""}" data-leader-tab="retail" role="tab">
+              🛒 Khách bán lẻ <span class="tf-count">${state.retailOrders.length}</span>
+              ${unpaidRetailCount > 0 ? `<span class="main-tab-badge">${unpaidRetailCount} chưa CK</span>` : ""}
+            </button>
+          </div>
+          ${
+            state.leaderTab === "retail"
+              ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-soft btn-sm" data-action="open-excel-import">📥 Upload Excel / CSV</button>
+                  <button class="btn btn-sm" data-action="export-retail-excel">📤 Xuất Excel (.xlsx)</button>
+                  <button class="btn btn-sm" data-action="download-retail-template">📄 File mẫu</button>
+                </div>`
+              : ""
+          }
+        </div>
+
+        ${
+          state.leaderTab === "retail"
+            ? renderRetailSection()
+            : `
         <!-- 4 KPI Cards -->
         <section class="kpi-grid">
           <div class="kpi-card">
@@ -686,6 +743,8 @@
             ${selected ? renderMemberWorkbench(selected) : `<div class="card"><div class="card-body"><div class="empty-state">Chưa có F1 nào. Bấm <strong>+ Thêm F1</strong> để bắt đầu!</div></div></div>`}
           </div>
         </section>
+            `
+        }
       </main>
     `;
   }
@@ -2076,8 +2135,863 @@
           showToast("Đã xóa khoản hỗ trợ.");
           return;
         }
+
+        // Retail Orders Actions
+        if (action === "open-add-retail") {
+          openRetailOrderModal(null);
+          return;
+        }
+        if (action === "open-edit-retail") {
+          const r = state.retailOrders.find((x) => x.id === el.dataset.retail);
+          if (r) openRetailOrderModal(r);
+          return;
+        }
+        if (action === "delete-retail") {
+          const r = state.retailOrders.find((x) => x.id === el.dataset.retail);
+          if (!r) return;
+          if (!confirm(`Xóa đơn bán lẻ của "${r.buyer_name}" (${r.product_name})?`)) return;
+          state.retailOrders = state.retailOrders.filter((x) => x.id !== r.id);
+          render();
+          await persistDelete("vnl_retail_orders", `id=eq.${encodeURIComponent(r.id)}`);
+          showToast("Đã xóa đơn bán lẻ.");
+          return;
+        }
+        if (action === "cycle-retail-delivery") {
+          const r = state.retailOrders.find((x) => x.id === el.dataset.retail);
+          if (!r) return;
+          const order = ["pending", "shipping", "delivered"];
+          r.delivery_status = order[(order.indexOf(r.delivery_status) + 1) % order.length];
+          render();
+          await persistUpdate("vnl_retail_orders", `id=eq.${encodeURIComponent(r.id)}`, {
+            delivery_status: r.delivery_status,
+          });
+          showToast(`Cập nhật giao hàng: ${getDeliveryMeta(r.delivery_status).label}`, "success");
+          return;
+        }
+        if (action === "cycle-retail-payment") {
+          const r = state.retailOrders.find((x) => x.id === el.dataset.retail);
+          if (!r) return;
+          r.payment_status = r.payment_status === "paid" ? "unpaid" : "paid";
+          render();
+          await persistUpdate("vnl_retail_orders", `id=eq.${encodeURIComponent(r.id)}`, {
+            payment_status: r.payment_status,
+          });
+          showToast(
+            r.payment_status === "paid" ? "✅ Đã đánh dấu Đã thanh toán / CK!" : "⏳ Chuyển về Chưa thanh toán",
+            r.payment_status === "paid" ? "success" : "info"
+          );
+          return;
+        }
+        if (action === "open-excel-import") {
+          openExcelImportModal();
+          return;
+        }
+        if (action === "export-retail-excel") {
+          exportRetailExcel();
+          return;
+        }
+        if (action === "download-retail-template") {
+          downloadRetailTemplate();
+          return;
+        }
+        if (action === "filter-retail-unpaid") {
+          state.retailFilter = state.retailFilter === "unpaid" ? "all" : "unpaid";
+          render();
+          return;
+        }
       };
     });
+
+    // Main Leader Tab Switcher
+    document.querySelectorAll("[data-leader-tab]").forEach((btn) => {
+      btn.onclick = () => {
+        state.leaderTab = btn.dataset.leaderTab;
+        render();
+      };
+    });
+
+    // Retail search & filter pills
+    const retailSearchEl = document.getElementById("retail-search");
+    if (retailSearchEl) {
+      retailSearchEl.oninput = (e) => {
+        state.retailSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const next = document.getElementById("retail-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      };
+    }
+
+    document.querySelectorAll("[data-retail-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        state.retailFilter = btn.dataset.retailFilter;
+        render();
+      };
+    });
+
+    // Quick Add Retail Order form
+    const quickRetailForm = document.getElementById("quick-retail-form");
+    if (quickRetailForm) {
+      quickRetailForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(quickRetailForm);
+        const buyer_name = String(fd.get("buyer_name") || "").trim();
+        const product_name = String(fd.get("product_name") || "").trim();
+        if (!buyer_name || !product_name) return;
+
+        const now = new Date();
+        const ddmm = `${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
+        const newOrder = {
+          id: uid("ret"),
+          workspace_id: WORKSPACE_ID,
+          buyer_name,
+          product_name,
+          quantity: Math.max(0.5, parseFloat(fd.get("quantity")) || 1),
+          total_vnd: Math.max(0, parseInt(fd.get("total_vnd"), 10) || 0),
+          delivery_status: "shipping",
+          delivery_address: String(fd.get("delivery_address") || "").trim(),
+          phone: normalizePhone(fd.get("phone")),
+          delivery_date: ddmm,
+          payment_status: String(fd.get("payment_status") || "unpaid"),
+          notes: "",
+          sort_order: state.retailOrders.length + 1,
+        };
+        state.retailOrders.push(newOrder);
+        render();
+        await persistInsert("vnl_retail_orders", newOrder);
+        showToast(`Đã thêm đơn bán lẻ cho ${buyer_name}!`, "success");
+      };
+    }
+  }
+
+  // ============================================================================
+  // Retail Customers & Orders Module (Table, CRUD, Excel Upload/Export)
+  // ============================================================================
+  function getDeliveryMeta(status) {
+    if (status === "delivered") return { label: "📦 Đã giao hàng", cls: "delivered", excelText: "Đã giao hàng" };
+    if (status === "shipping") return { label: "🚚 Đang giao", cls: "shipping", excelText: "Đang giao" };
+    return { label: "🕒 Chưa giao", cls: "pending", excelText: "Chưa giao" };
+  }
+
+  function getPaymentMeta(status) {
+    if (status === "paid") return { label: "✅ Đã thanh toán", cls: "paid", excelText: "Đã thanh toán" };
+    if (status === "partial") return { label: "⏳ Cọc / 1 phần", cls: "partial", excelText: "Trả một phần" };
+    return { label: "❗ Chưa thanh toán", cls: "unpaid", excelText: "Chưa thanh toán" };
+  }
+
+  function normalizeTextKey(val) {
+    return String(val ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function normalizePhone(raw) {
+    const cleaned = String(raw ?? "").trim().replace(/[^\d+]/g, "");
+    if (!cleaned) return "";
+    if (/^[35789]\d{8}$/.test(cleaned)) return "0" + cleaned;
+    return String(raw ?? "").trim();
+  }
+
+  function parseVndNumber(raw) {
+    if (typeof raw === "number" && !Number.isNaN(raw)) return Math.round(raw);
+    const digits = String(raw ?? "").replace(/[^\d]/g, "");
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  function normalizeDeliveryStatus(raw) {
+    const k = normalizeTextKey(raw);
+    if (!k) return "pending";
+    if (k.includes("da giao") || k.includes("hoan tat") || k.includes("xong") || k === "delivered") return "delivered";
+    if (k.includes("dang giao") || k.includes("ship") || k.includes("van chuyen") || k === "shipping") return "shipping";
+    return "pending";
+  }
+
+  function normalizePaymentStatus(raw) {
+    const k = normalizeTextKey(raw);
+    if (!k) return "unpaid";
+    if (k.includes("chua") || k.includes("no") || k.includes("unpaid")) return "unpaid";
+    if (k.includes("coc") || k.includes("1 phan") || k.includes("mot phan") || k.includes("partial")) return "partial";
+    if (k.includes("da") || k.includes("roi") || k.includes("paid") || k.includes("ck") || k.includes("xong")) return "paid";
+    return "unpaid";
+  }
+
+  function formatExcelDateCell(raw) {
+    if (raw === null || raw === undefined || raw === "") return "";
+    if (typeof raw === "number" && raw > 20000 && raw < 80000) {
+      // Excel serial date
+      const utcDays = Math.floor(raw - 25569);
+      const d = new Date(utcDays * 86400 * 1000);
+      if (!Number.isNaN(d.getTime())) {
+        return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+      }
+    }
+    return String(raw).trim();
+  }
+
+  function renderRetailSection() {
+    const orders = state.retailOrders;
+    const totalOrders = orders.length;
+    const totalQty = orders.reduce((s, r) => s + (Number(r.quantity) || 0), 0);
+    const totalRevenue = orders.reduce((s, r) => s + (Number(r.total_vnd) || 0), 0);
+    const paidOrders = orders.filter((r) => r.payment_status === "paid");
+    const paidRevenue = paidOrders.reduce((s, r) => s + (Number(r.total_vnd) || 0), 0);
+    const unpaidOrders = orders.filter((r) => r.payment_status !== "paid");
+    const unpaidRevenue = unpaidOrders.reduce((s, r) => s + (Number(r.total_vnd) || 0), 0);
+    const shippingCount = orders.filter((r) => r.delivery_status === "shipping").length;
+
+    const q = state.retailSearch.trim().toLowerCase();
+    const filtered = orders.filter((r) => {
+      if (q) {
+        const hay = [r.buyer_name, r.product_name, r.delivery_address, r.phone, r.notes, r.delivery_date]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (state.retailFilter === "unpaid") return r.payment_status !== "paid";
+      if (state.retailFilter === "paid") return r.payment_status === "paid";
+      if (state.retailFilter === "shipping") return r.delivery_status === "shipping";
+      if (state.retailFilter === "delivered") return r.delivery_status === "delivered";
+      if (state.retailFilter === "pending") return r.delivery_status === "pending";
+      return true;
+    });
+
+    const filteredQty = filtered.reduce((s, r) => s + (Number(r.quantity) || 0), 0);
+    const filteredTotal = filtered.reduce((s, r) => s + (Number(r.total_vnd) || 0), 0);
+
+    return `
+      <!-- Retail KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-head"><span>Tổng đơn khách bán lẻ</span><span>🧾</span></div>
+          <div class="kpi-value">${totalOrders} đơn</div>
+          <div class="kpi-sub">Tổng số lượng bán ra: <strong>${formatQty(totalQty)} sản phẩm</strong></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head"><span>Tổng thành tiền</span><span>💰</span></div>
+          <div class="kpi-value mono" style="color:var(--primary)">${formatVnd(totalRevenue)}</div>
+          <div class="kpi-sub">Đang giao hàng: <strong>${shippingCount} đơn</strong></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head"><span>Đã thanh toán (Đã CK)</span><span>✅</span></div>
+          <div class="kpi-value mono" style="color:var(--success)">${formatVnd(paidRevenue)}</div>
+          <div class="kpi-sub">${paidOrders.length}/${totalOrders} đơn đã thu tiền</div>
+        </div>
+
+        <div class="kpi-card clickable" data-action="filter-retail-unpaid" title="Bấm để lọc nhanh các đơn chưa thanh toán / chưa CK">
+          <div class="kpi-head"><span>Chưa thanh toán (Chờ CK)</span><span>❗</span></div>
+          <div class="kpi-value mono" style="color:${unpaidRevenue > 0 ? "var(--danger)" : "var(--success)"}">${formatVnd(unpaidRevenue)}</div>
+          <div class="kpi-sub"><strong>${unpaidOrders.length} đơn</strong> cần nhắc CK · <span style="color:var(--primary);font-weight:600">Lọc nhanh →</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">🛒 Sổ Theo Dõi Khách Bán Lẻ (${filtered.length})</h2>
+            <span class="tag tag-neutral">Bấm trực tiếp vào Trạng thái / Thanh toán để đổi nhanh 1 chạm</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-soft btn-sm" data-action="open-excel-import">📥 Upload Excel</button>
+            <button class="btn btn-primary btn-sm" data-action="open-add-retail">+ Thêm đơn chi tiết</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Quick Inline Add Form -->
+          <form id="quick-retail-form" class="quick-retail-form">
+            <input class="input" name="buyer_name" required placeholder="Tên người mua *" />
+            <input class="input" name="product_name" required list="vnl-product-list" placeholder="Sản phẩm *" />
+            <input class="input mono" name="quantity" type="number" min="0.5" step="0.5" value="1" title="Số lượng (SL)" placeholder="SL" />
+            <input class="input mono" name="total_vnd" type="number" min="0" step="1000" placeholder="Thành tiền (đ)" />
+            <input class="input" name="delivery_address" placeholder="Nơi giao hàng" />
+            <select class="select" name="payment_status">
+              <option value="unpaid">❗ Chưa CK</option>
+              <option value="paid">✅ Đã thanh toán</option>
+            </select>
+            <button type="submit" class="btn btn-primary">+ Thêm</button>
+          </form>
+          <datalist id="vnl-product-list">
+            <option value="Cà phê Vinalink"></option>
+            <option value="Nước Quantum"></option>
+            <option value="Genecel Max"></option>
+            <option value="Nước uống cô đặc"></option>
+            <option value="Vhealth"></option>
+          </datalist>
+
+          <!-- Search & Filter Bar -->
+          <div class="retail-toolbar">
+            <div class="retail-controls">
+              <input
+                type="search"
+                id="retail-search"
+                class="input retail-search"
+                placeholder="Tìm người mua, sản phẩm, nơi giao, SĐT..."
+                value="${esc(state.retailSearch)}"
+              />
+              <div class="filter-pills">
+                <button class="pill-btn ${state.retailFilter === "all" ? "active" : ""}" data-retail-filter="all">Tất cả (${orders.length})</button>
+                <button class="pill-btn ${state.retailFilter === "unpaid" ? "active" : ""}" data-retail-filter="unpaid">❗ Chưa CK (${unpaidOrders.length})</button>
+                <button class="pill-btn ${state.retailFilter === "paid" ? "active" : ""}" data-retail-filter="paid">✅ Đã CK (${paidOrders.length})</button>
+                <button class="pill-btn ${state.retailFilter === "shipping" ? "active" : ""}" data-retail-filter="shipping">🚚 Đang giao (${shippingCount})</button>
+                <button class="pill-btn ${state.retailFilter === "delivered" ? "active" : ""}" data-retail-filter="delivered">📦 Đã giao</button>
+              </div>
+            </div>
+          </div>
+
+          ${
+            filtered.length
+              ? `
+                <div class="retail-table-wrap">
+                  <table class="retail-table">
+                    <thead>
+                      <tr>
+                        <th style="width:48px">STT</th>
+                        <th>Người mua</th>
+                        <th>Sản phẩm</th>
+                        <th style="width:60px;text-align:center">SL</th>
+                        <th style="text-align:right">Thành tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Nơi giao</th>
+                        <th>Số điện thoại</th>
+                        <th>Ngày giao</th>
+                        <th>Thanh toán (CK)</th>
+                        <th>Ghi chú</th>
+                        <th style="width:105px;text-align:right">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${filtered
+                        .map((r, idx) => {
+                          const dm = getDeliveryMeta(r.delivery_status);
+                          const pm = getPaymentMeta(r.payment_status);
+                          return `
+                            <tr>
+                              <td class="mono" style="color:var(--text-muted)">${idx + 1}</td>
+                              <td class="retail-buyer">${esc(r.buyer_name)}</td>
+                              <td class="retail-product">${esc(r.product_name)}</td>
+                              <td class="mono" style="text-align:center;font-weight:700">${formatQty(r.quantity)}</td>
+                              <td class="mono" style="text-align:right;font-weight:700">${formatVnd(r.total_vnd)}</td>
+                              <td>
+                                <button class="status-cycle-btn ${dm.cls}" data-action="cycle-retail-delivery" data-retail="${esc(r.id)}" title="Bấm để đổi trạng thái giao hàng">
+                                  ${dm.label}
+                                </button>
+                              </td>
+                              <td style="max-width:190px">${esc(r.delivery_address || "—")}</td>
+                              <td>
+                                ${
+                                  r.phone
+                                    ? `<a class="retail-phone" href="tel:${esc(r.phone.replace(/\s+/g, ""))}">${esc(r.phone)}</a>`
+                                    : `<span style="color:var(--text-muted)">—</span>`
+                                }
+                              </td>
+                              <td class="mono" style="white-space:nowrap">${esc(r.delivery_date || "—")}</td>
+                              <td>
+                                <button class="status-cycle-btn ${pm.cls}" data-action="cycle-retail-payment" data-retail="${esc(r.id)}" title="Bấm để chuyển Đã thanh toán / Chưa thanh toán">
+                                  ${pm.label}
+                                </button>
+                              </td>
+                              <td style="font-size:12.5px;color:var(--text-secondary);max-width:160px">${esc(r.notes || "")}</td>
+                              <td style="text-align:right;white-space:nowrap">
+                                <button class="btn btn-xs" data-action="open-edit-retail" data-retail="${esc(r.id)}">Sửa</button>
+                                <button class="btn btn-xs btn-danger-soft" data-action="delete-retail" data-retail="${esc(r.id)}">Xóa</button>
+                              </td>
+                            </tr>
+                          `;
+                        })
+                        .join("")}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="3" style="text-align:right">TỔNG CỘNG (${filtered.length} đơn):</td>
+                        <td class="mono" style="text-align:center">${formatQty(filteredQty)}</td>
+                        <td class="mono" style="text-align:right;color:var(--primary);font-size:15px">${formatVnd(filteredTotal)}</td>
+                        <td colspan="7"></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              `
+              : `
+                <div class="empty-state" style="padding:36px 20px">
+                  <div style="font-size:34px;margin-bottom:8px">📊</div>
+                  <div style="font-weight:700;color:var(--text);margin-bottom:6px">
+                    ${orders.length ? "Không tìm thấy đơn bán lẻ khớp bộ lọc." : "Chưa có đơn khách bán lẻ nào."}
+                  </div>
+                  <p style="margin:0 0 14px">Anh Khoa có thể <strong>Upload trực tiếp file Excel (.xlsx / .csv)</strong> hiện có hoặc thêm nhanh đơn ở thanh trên!</p>
+                  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-primary btn-sm" data-action="open-excel-import">📥 Upload file Excel ngay</button>
+                    <button class="btn btn-sm" data-action="open-add-retail">+ Thêm đơn thủ công</button>
+                  </div>
+                </div>
+              `
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  function openRetailOrderModal(existing = null) {
+    const isEdit = Boolean(existing);
+    const now = new Date();
+    const defaultDate = `${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
+
+    openModal(`
+      <div class="modal-header">
+        <h3 class="modal-title">${isEdit ? `✏️ Sửa đơn của ${esc(existing.buyer_name)}` : "➕ Thêm đơn khách bán lẻ mới"}</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal>✕</button>
+      </div>
+      <form id="modal-retail-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label>Người mua *</label>
+              <input class="input" name="buyer_name" required value="${esc(existing?.buyer_name || "")}" placeholder="Ví dụ: Tiền pickleball, Thủy mẹ P..." />
+            </div>
+            <div class="field">
+              <label>Sản phẩm *</label>
+              <input class="input" name="product_name" required list="vnl-product-list" value="${esc(existing?.product_name || "Cà phê Vinalink")}" placeholder="Ví dụ: Cà phê Vinalink" />
+            </div>
+            <div class="field">
+              <label>Số lượng (SL)</label>
+              <input class="input mono" type="number" name="quantity" min="0.5" step="0.5" value="${existing?.quantity ?? 1}" />
+            </div>
+            <div class="field">
+              <label>Thành tiền (VNĐ)</label>
+              <input class="input mono" type="number" name="total_vnd" min="0" step="1000" value="${Number(existing?.total_vnd) || 353000}" />
+            </div>
+            <div class="field">
+              <label>Trạng thái giao hàng</label>
+              <select class="select" name="delivery_status">
+                <option value="pending" ${existing?.delivery_status === "pending" ? "selected" : ""}>🕒 Chưa giao</option>
+                <option value="shipping" ${(existing?.delivery_status || "shipping") === "shipping" ? "selected" : ""}>🚚 Đang giao</option>
+                <option value="delivered" ${existing?.delivery_status === "delivered" ? "selected" : ""}>📦 Đã giao hàng</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Thanh toán (CK)</label>
+              <select class="select" name="payment_status">
+                <option value="unpaid" ${(existing?.payment_status || "unpaid") === "unpaid" ? "selected" : ""}>❗ Chưa thanh toán</option>
+                <option value="partial" ${existing?.payment_status === "partial" ? "selected" : ""}>⏳ Trả một phần / Cọc</option>
+                <option value="paid" ${existing?.payment_status === "paid" ? "selected" : ""}>✅ Đã thanh toán (Đã CK)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Số điện thoại</label>
+              <input class="input mono" name="phone" value="${esc(existing?.phone || "")}" placeholder="0939..." />
+            </div>
+            <div class="field">
+              <label>Ngày giao</label>
+              <input class="input mono" name="delivery_date" value="${esc(existing?.delivery_date || defaultDate)}" placeholder="Ví dụ: 11/24 hoặc 27/12" />
+            </div>
+            <div class="field full">
+              <label>Nơi giao</label>
+              <input class="input" name="delivery_address" value="${esc(existing?.delivery_address || "")}" placeholder="Ví dụ: Sân pickleball, Cty Bảo Việt, 52 Phan Bội Châu..." />
+            </div>
+            <div class="field full">
+              <label>Ghi chú</label>
+              <textarea class="textarea" name="notes" placeholder="Ví dụ: Mai ck, Gửi Viettel, Gửi cho thím Bình...">${esc(existing?.notes || "")}</textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal>Hủy</button>
+          <button type="submit" class="btn btn-primary">${isEdit ? "Lưu thay đổi" : "Lưu đơn bán lẻ"}</button>
+        </div>
+      </form>
+    `);
+
+    const form = document.getElementById("modal-retail-form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const buyer_name = String(fd.get("buyer_name") || "").trim();
+      const product_name = String(fd.get("product_name") || "").trim();
+      if (!buyer_name || !product_name) return;
+
+      const payload = {
+        buyer_name,
+        product_name,
+        quantity: Math.max(0.5, parseFloat(fd.get("quantity")) || 1),
+        total_vnd: Math.max(0, parseInt(fd.get("total_vnd"), 10) || 0),
+        delivery_status: String(fd.get("delivery_status") || "shipping"),
+        payment_status: String(fd.get("payment_status") || "unpaid"),
+        phone: normalizePhone(fd.get("phone")),
+        delivery_date: String(fd.get("delivery_date") || "").trim(),
+        delivery_address: String(fd.get("delivery_address") || "").trim(),
+        notes: String(fd.get("notes") || "").trim(),
+      };
+
+      if (isEdit) {
+        Object.assign(existing, payload);
+        closeModal();
+        render();
+        await persistUpdate("vnl_retail_orders", `id=eq.${encodeURIComponent(existing.id)}`, payload);
+        showToast(`Đã cập nhật đơn của ${buyer_name}!`, "success");
+      } else {
+        const newOrder = {
+          id: uid("ret"),
+          workspace_id: WORKSPACE_ID,
+          ...payload,
+          sort_order: state.retailOrders.length + 1,
+        };
+        state.retailOrders.push(newOrder);
+        closeModal();
+        render();
+        await persistInsert("vnl_retail_orders", newOrder);
+        showToast(`Đã thêm đơn bán lẻ cho ${buyer_name}!`, "success");
+      }
+    };
+  }
+
+  function parseRetailSheetRows(rows2d) {
+    if (!rows2d || !rows2d.length) return [];
+
+    // Locate header row within first 6 rows
+    let headerIdx = 0;
+    for (let i = 0; i < Math.min(6, rows2d.length); i++) {
+      const joined = (rows2d[i] || []).map(normalizeTextKey).join(" | ");
+      if (
+        joined.includes("nguoi mua") ||
+        joined.includes("san pham") ||
+        joined.includes("thanh tien") ||
+        joined.includes("khach")
+      ) {
+        headerIdx = i;
+        break;
+      }
+    }
+
+    const headers = (rows2d[headerIdx] || []).map(normalizeTextKey);
+    const colMap = {
+      buyer: -1,
+      product: -1,
+      qty: -1,
+      total: -1,
+      delivery: -1,
+      address: -1,
+      phone: -1,
+      date: -1,
+      payment: -1,
+      notes: -1,
+    };
+
+    headers.forEach((h, idx) => {
+      if (!h) return;
+      if (colMap.buyer < 0 && (h.includes("nguoi mua") || h.includes("khach") || h.includes("buyer"))) colMap.buyer = idx;
+      else if (colMap.product < 0 && (h.includes("san pham") || h === "sp" || h.includes("product"))) colMap.product = idx;
+      else if (colMap.qty < 0 && (h === "sl" || h.includes("so luong") || h.includes("qty"))) colMap.qty = idx;
+      else if (colMap.total < 0 && (h.includes("thanh tien") || h.includes("tong tien") || h.includes("so tien") || h.includes("tien"))) colMap.total = idx;
+      else if (colMap.delivery < 0 && (h.includes("trang thai") || h.includes("giao hang"))) colMap.delivery = idx;
+      else if (colMap.address < 0 && (h.includes("noi giao") || h.includes("dia chi") || h.includes("address"))) colMap.address = idx;
+      else if (colMap.phone < 0 && (h.includes("dien thoai") || h.includes("sdt") || h.includes("phone"))) colMap.phone = idx;
+      else if (colMap.date < 0 && (h.includes("ngay"))) colMap.date = idx;
+      else if (colMap.payment < 0 && (h.includes("thanh toan") || h.includes("ck") || h.includes("chuyen khoan"))) colMap.payment = idx;
+      else if (colMap.notes < 0 && (h.includes("ghi chu") || h.includes("note"))) colMap.notes = idx;
+    });
+
+    // Fallback to Khoa's exact Excel column order (A:STT, B:Người mua, C:Sản phẩm, D:SL, E:Thành tiền, F:Trạng thái, G:Nơi giao, H:SĐT, I:Ngày giao, J:Thanh toán, K:Ghi chú)
+    if (colMap.buyer < 0 && headers.length >= 4) {
+      const offset = headers[0] === "stt" || headers[0] === "#" ? 1 : 0;
+      colMap.buyer = offset;
+      colMap.product = offset + 1;
+      colMap.qty = offset + 2;
+      colMap.total = offset + 3;
+      colMap.delivery = offset + 4;
+      colMap.address = offset + 5;
+      colMap.phone = offset + 6;
+      colMap.date = offset + 7;
+      colMap.payment = offset + 8;
+      colMap.notes = offset + 9;
+    } else if (colMap.notes < 0 && colMap.payment >= 0) {
+      // Handle trailing unnamed notes column right after Thanh toán (like Column K in Khoa's sheet)
+      colMap.notes = colMap.payment + 1;
+    }
+
+    const parsed = [];
+    for (let r = headerIdx + 1; r < rows2d.length; r++) {
+      const row = rows2d[r] || [];
+      const buyer = String(row[colMap.buyer] ?? "").trim();
+      const product = String(row[colMap.product] ?? "").trim();
+      // Skip blank lines & summary/total rows where buyer & product are empty
+      if (!buyer && !product) continue;
+      if (normalizeTextKey(buyer).startsWith("tong") && !product) continue;
+
+      const qtyRaw = row[colMap.qty];
+      const qtyNum = parseFloat(String(qtyRaw ?? "1").replace(",", "."));
+      const extraNotes = [];
+      if (colMap.notes >= 0 && row[colMap.notes]) extraNotes.push(String(row[colMap.notes]).trim());
+      // Capture any additional trailing columns beyond K if present
+      for (let c = colMap.notes + 1; colMap.notes >= 0 && c < row.length; c++) {
+        if (row[c]) extraNotes.push(String(row[c]).trim());
+      }
+
+      parsed.push({
+        buyer_name: buyer || "(Chưa ghi tên)",
+        product_name: product || "Sản phẩm Vinalink",
+        quantity: Number.isFinite(qtyNum) && qtyNum > 0 ? qtyNum : 1,
+        total_vnd: parseVndNumber(row[colMap.total]),
+        delivery_status: normalizeDeliveryStatus(row[colMap.delivery]),
+        delivery_address: String(row[colMap.address] ?? "").trim(),
+        phone: normalizePhone(row[colMap.phone]),
+        delivery_date: formatExcelDateCell(row[colMap.date]),
+        payment_status: normalizePaymentStatus(row[colMap.payment]),
+        notes: extraNotes.filter(Boolean).join(" · "),
+      });
+    }
+    return parsed;
+  }
+
+  function openExcelImportModal() {
+    let previewRows = [];
+
+    openModal(
+      `
+      <div class="modal-header">
+        <h3 class="modal-title">📥 Upload file Excel / CSV khách bán lẻ</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="excel-dropzone" class="excel-dropzone">
+          <div style="font-size:32px;margin-bottom:6px">📑</div>
+          <div style="font-weight:800;font-size:15px;color:var(--primary)">Kéo thả file Excel (.xlsx, .xls, .csv) vào đây hoặc bấm để chọn</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px">
+            Tự động nhận diện các cột: <strong>STT, Người mua, Sản phẩm, SL, Thành tiền, Trạng thái, Nơi giao, Số điện thoại, Ngày giao, Thanh toán, Ghi chú</strong>
+          </div>
+          <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+
+        <div id="excel-preview-area" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+            <div id="excel-preview-summary" style="font-weight:700;font-size:13.5px;color:var(--success)"></div>
+            <label class="toggle-row">
+              <input type="checkbox" id="excel-replace-mode" />
+              <span>Thay thế toàn bộ danh sách cũ (bỏ tick để thêm tiếp)</span>
+            </label>
+          </div>
+          <div class="excel-preview-wrap">
+            <table class="ledger-table" id="excel-preview-table"></table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between">
+        <button type="button" class="btn btn-sm" id="btn-dl-template-modal">📄 Tải file mẫu Excel</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" data-close-modal>Đóng</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-excel-import" disabled>Nhập vào hệ thống</button>
+        </div>
+      </div>
+      `,
+      true
+    );
+
+    const dropzone = document.getElementById("excel-dropzone");
+    const fileInput = document.getElementById("excel-file-input");
+    const previewArea = document.getElementById("excel-preview-area");
+    const previewSummary = document.getElementById("excel-preview-summary");
+    const previewTable = document.getElementById("excel-preview-table");
+    const confirmBtn = document.getElementById("btn-confirm-excel-import");
+    const dlBtn = document.getElementById("btn-dl-template-modal");
+
+    dlBtn.onclick = () => downloadRetailTemplate();
+    dropzone.onclick = () => fileInput.click();
+    dropzone.ondragover = (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    };
+    dropzone.ondragleave = () => dropzone.classList.remove("dragover");
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
+    };
+    fileInput.onchange = () => {
+      if (fileInput.files?.[0]) handleFile(fileInput.files[0]);
+    };
+
+    async function handleFile(file) {
+      try {
+        let rows2d = [];
+        if (window.XLSX) {
+          const buf = await file.arrayBuffer();
+          const wb = window.XLSX.read(buf, { type: "array" });
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          rows2d = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false, defval: "" });
+        } else if (file.name.toLowerCase().endsWith(".csv")) {
+          const text = await file.text();
+          rows2d = text.split(/\r?\n/).map((line) => line.split(","));
+        } else {
+          showToast("Không tải được thư viện đọc Excel (SheetJS). Hãy thử xuất sang CSV!", "error");
+          return;
+        }
+
+        previewRows = parseRetailSheetRows(rows2d);
+        if (!previewRows.length) {
+          showToast("Không tìm thấy dòng đơn hàng hợp lệ trong file này.", "error");
+          return;
+        }
+
+        const totalMoney = previewRows.reduce((s, r) => s + r.total_vnd, 0);
+        previewSummary.textContent = `✅ Đã đọc được ${previewRows.length} đơn hàng từ "${file.name}" · Tổng tiền: ${formatVnd(totalMoney)}`;
+        previewTable.innerHTML = `
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Người mua</th>
+              <th>Sản phẩm</th>
+              <th>SL</th>
+              <th>Thành tiền</th>
+              <th>Trạng thái</th>
+              <th>Nơi giao</th>
+              <th>SĐT</th>
+              <th>Ngày</th>
+              <th>Thanh toán</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${previewRows
+              .map(
+                (r, idx) => `
+                  <tr>
+                    <td class="mono">${idx + 1}</td>
+                    <td><strong>${esc(r.buyer_name)}</strong></td>
+                    <td>${esc(r.product_name)}</td>
+                    <td class="mono">${formatQty(r.quantity)}</td>
+                    <td class="mono">${formatVnd(r.total_vnd)}</td>
+                    <td>${getDeliveryMeta(r.delivery_status).label}</td>
+                    <td>${esc(r.delivery_address || "—")}</td>
+                    <td class="mono">${esc(r.phone || "—")}</td>
+                    <td class="mono">${esc(r.delivery_date || "—")}</td>
+                    <td>${getPaymentMeta(r.payment_status).label}</td>
+                    <td>${esc(r.notes || "")}</td>
+                  </tr>
+                `
+              )
+              .join("")}
+          </tbody>
+        `;
+        previewArea.classList.remove("hidden");
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = `Nhập ${previewRows.length} đơn lên Cloud`;
+      } catch (err) {
+        console.error(err);
+        showToast("Lỗi đọc file Excel: " + err.message, "error");
+      }
+    }
+
+    confirmBtn.onclick = async () => {
+      if (!previewRows.length) return;
+      const replaceAll = document.getElementById("excel-replace-mode")?.checked;
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Đang đồng bộ...";
+
+      if (replaceAll) {
+        state.retailOrders = [];
+        await persistDelete("vnl_retail_orders", `workspace_id=eq.${encodeURIComponent(WORKSPACE_ID)}`);
+      }
+
+      const startOrder = state.retailOrders.length + 1;
+      const newRecords = previewRows.map((r, i) => ({
+        id: uid("ret") + "-" + i,
+        workspace_id: WORKSPACE_ID,
+        ...r,
+        sort_order: startOrder + i,
+      }));
+
+      state.retailOrders.push(...newRecords);
+      closeModal();
+      render();
+      await persistBatchInsert("vnl_retail_orders", newRecords);
+      showToast(`🎉 Đã nhập thành công ${newRecords.length} đơn khách bán lẻ!`, "success");
+    };
+  }
+
+  function exportRetailExcel() {
+    if (!state.retailOrders.length) {
+      showToast("Chưa có đơn bán lẻ nào để xuất Excel.");
+      return;
+    }
+    const rows = state.retailOrders.map((r, idx) => ({
+      STT: idx + 1,
+      "Người mua": r.buyer_name,
+      "Sản phẩm": r.product_name,
+      SL: Number(r.quantity) || 1,
+      "Thành tiền": Number(r.total_vnd) || 0,
+      "Trạng thái": getDeliveryMeta(r.delivery_status).excelText,
+      "Nơi giao": r.delivery_address || "",
+      "Số điện thoại": r.phone || "",
+      "Ngày giao": r.delivery_date || "",
+      "Thanh toán": getPaymentMeta(r.payment_status).excelText,
+      "Ghi chú": r.notes || "",
+    }));
+
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(rows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, "KhachBanLe");
+      const today = new Date().toISOString().slice(0, 10);
+      window.XLSX.writeFile(wb, `Vinalink_KhachBanLe_${today}.xlsx`);
+      showToast("📤 Đã xuất file Excel (.xlsx) thành công!", "success");
+    } else {
+      const headers = Object.keys(rows[0]);
+      const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => `"${String(r[h]).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Vinalink_KhachBanLe.csv`;
+      a.click();
+      showToast("📤 Đã xuất file CSV!", "success");
+    }
+  }
+
+  function downloadRetailTemplate() {
+    const sample = [
+      {
+        STT: 1,
+        "Người mua": "Nguyễn Văn A",
+        "Sản phẩm": "Cà phê Vinalink",
+        SL: 1,
+        "Thành tiền": 353000,
+        "Trạng thái": "Đã giao hàng",
+        "Nơi giao": "Quận 1, TP.HCM",
+        "Số điện thoại": "0901234567",
+        "Ngày giao": "12/27",
+        "Thanh toán": "Đã thanh toán",
+        "Ghi chú": "Khách quen",
+      },
+      {
+        STT: 2,
+        "Người mua": "Trần Thị B",
+        "Sản phẩm": "Nước Quantum",
+        SL: 2,
+        "Thành tiền": 352000,
+        "Trạng thái": "Đang giao",
+        "Nơi giao": "Cty Bảo Việt",
+        "Số điện thoại": "0912345678",
+        "Ngày giao": "12/27",
+        "Thanh toán": "Chưa thanh toán",
+        "Ghi chú": "Mai ck",
+      },
+    ];
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(sample);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, "MauKhachBanLe");
+      window.XLSX.writeFile(wb, "Mau_Khach_Ban_Le_Vinalink.xlsx");
+      showToast("📄 Đã tải file mẫu Excel!", "success");
+    } else {
+      showToast("Đang dùng chế độ không có SheetJS.", "error");
+    }
   }
 
   // Boot + Periodic Background Sync
