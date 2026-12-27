@@ -143,5 +143,26 @@ alter table public.vnl_retail_orders enable row level security;
 
 drop policy if exists "vnl_retail_orders_rw" on public.vnl_retail_orders;
 
-create policy "vnl_retail_orders_rw" on public.vnl_retail_orders
-  for all to anon, authenticated using (true) with check (true);
+-- Admin Gmail Allowlist (Only allowed Gmail accounts can view Home & Retail Orders)
+create table if not exists public.vnl_admins (
+  email text primary key,
+  created_at timestamptz not null default now()
+);
+
+insert into public.vnl_admins (email)
+values ('khoachaybo@gmail.com')
+on conflict (email) do nothing;
+
+grant select on public.vnl_admins to authenticated;
+revoke all on public.vnl_admins from anon;
+
+alter table public.vnl_admins enable row level security;
+
+drop policy if exists "vnl_admins_self_read" on public.vnl_admins;
+create policy "vnl_admins_self_read" on public.vnl_admins
+  for select to authenticated
+  using (lower(email) = lower(coalesce((select auth.jwt() ->> 'email'), '')));
+
+-- Note: RLS policies enforce Leader Gmail (authenticated + in vnl_admins) for full access,
+-- and private header x-vnl-share-token for F1 read/check-in access only.
+-- Retail orders (vnl_retail_orders) are strictly restricted to Leader Gmail only.
