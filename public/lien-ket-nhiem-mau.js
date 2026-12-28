@@ -6,9 +6,69 @@
 (() => {
   "use strict";
 
+  const F1_CRITERIA = [
+    {
+      num: 1,
+      priority: "Ưu tiên #1",
+      color: "#e11d48",
+      title: "Trẻ, Khỏe, Đẹp (20 – 45 tuổi)",
+      bullets: ["Có sức khỏe tốt", "Yêu vận động, năng lượng", "Ngoại hình chỉn chu", "Tích cực, vui vẻ"],
+    },
+    {
+      num: 2,
+      priority: "Ưu tiên #2",
+      color: "#0284c7",
+      title: "Khả Năng Tự Học Cao, Tư Duy Mở",
+      bullets: ["Luôn tò mò, thích học hỏi", "Sẵn sàng cập nhật kiến thức mới", "Tư duy WHY → HOW", "Nhìn vấn đề tích cực, linh hoạt"],
+    },
+    {
+      num: 3,
+      priority: "Ưu tiên #3",
+      color: "#ea580c",
+      title: "Khát Khao Làm Giàu, Yêu Dòng Tiền → Yêu MLM",
+      bullets: ["Có mục tiêu tài chính rõ ràng", "Muốn tạo thu nhập thụ động", "Thích mô hình kinh doanh MLM", "Sẵn sàng học và hành động"],
+    },
+    {
+      num: 4,
+      priority: "Ưu tiên #4",
+      color: "#16a34a",
+      title: "Chọn Người Tôn Trọng, Yêu Quý Mình",
+      bullets: ["Biết trân trọng giá trị của nhau", "Sẵn sàng hợp tác lâu dài", "Tạo môi trường tích cực, hỗ trợ", "Cùng nhau phát triển"],
+    },
+    {
+      num: 5,
+      priority: "",
+      color: "#7c3aed",
+      title: "Năng Lực Hành Động Mạnh Mẽ",
+      bullets: ["Nói ít – Làm nhiều", "Không ngại thử thách", "Kiên trì, bền bỉ", "Luôn tìm giải pháp"],
+    },
+    {
+      num: 6,
+      priority: "",
+      color: "#db2777",
+      title: "Có Khả Năng Làm Việc Độc Lập",
+      bullets: ["Tự quản lý thời gian", "Chủ động trong công việc", "Tự tìm hiểu và giải quyết vấn đề", "Không phụ thuộc, luôn chủ động"],
+    },
+    {
+      num: 7,
+      priority: "",
+      color: "#0891b2",
+      title: "Có Tâm Cho Đi",
+      bullets: ["Sẵn sàng chia sẻ kiến thức, kinh nghiệm", "Giúp đỡ gia đình, bạn bè, cộng đồng", "Tạo giá trị cho người khác", "Cho đi để cùng nhau lớn mạnh"],
+    },
+    {
+      num: 8,
+      priority: "",
+      color: "#d97706",
+      title: "Dám Thay Đổi Bản Thân",
+      bullets: ["Bước ra khỏi vùng an toàn", "Sẵn sàng học cái mới", "Không ngừng cải thiện chính mình", "Hướng đến phiên bản tốt hơn mỗi ngày"],
+    },
+  ];
+
   const state = {
     multLevel: 4,      // 1..12 (Level 4 = 16 new / 30 total; Level 12 = 4096 new / 8190 total!)
     f1GoldCount: 2,    // Interactive "Tầng đáy có tiền liền" simulator: 2..8 F1 Vàng (chia đều 2 nhánh)
+    checkedCriteria: { 1: true, 2: true, 3: true, 4: true },
   };
 
   const fmt = (n) => (Number(n) || 0).toLocaleString("vi-VN");
@@ -551,6 +611,78 @@
           </div>
         </div>
 
+        <!-- F1 Ideal Portrait & 8-Criteria Recruitment Filter -->
+        <div id="chan-dung-f1" style="margin-top:34px;scroll-margin-top:76px">
+          <div class="sec-kicker">Chiến lược lọc & tuyển đúng người · Đỡ mất thời gian cho cả hai bên!</div>
+          <h2 class="sec-title">🎯 Chân Dung F1 Lý Tưởng — "Bạn Có Phải Là F1 Của Tôi?"</h2>
+          <p class="sec-desc">
+            Trong xây dựng hệ thống, <strong>chọn đúng người quan trọng hơn cố thuyết phục mọi người</strong>. Anh Khoa & đội ngũ ưu tiên tìm đồng đội khớp bộ <strong>8 tiêu chí Chân dung F1</strong> (đặc biệt là <strong>4 ưu tiên hàng đầu #1 → #4</strong>). Bấm tick bên dưới để tự chấm điểm hoặc sàng lọc ứng viên mới!
+          </p>
+
+          ${(() => {
+            const totalChecked = F1_CRITERIA.filter((c) => state.checkedCriteria[c.num]).length;
+            const top4Checked = [1, 2, 3, 4].filter((n) => state.checkedCriteria[n]).length;
+            let verdict = "🌱 Chưa đủ độ khớp — cứ kết bạn làm ấm & gieo hạt trước!";
+            if (totalChecked >= 6 && top4Checked >= 3) {
+              verdict = "🔥 ĐÚNG CHÂN DUNG F1 ĐẠI BÀNG — Ưu tiên hẹn gặp 1–1 & đồng hành ngay!";
+            } else if (totalChecked >= 4) {
+              verdict = "✅ Ứng viên tiềm năng tốt — Mời trải nghiệm sản phẩm & tìm hiểu dự án!";
+            }
+            return `
+              <div class="portrait-layout">
+                <div class="portrait-poster-card">
+                  <a href="assets/chan-dung-f1.jpg" target="_blank" rel="noopener noreferrer" title="Bấm xem ảnh kích thước lớn">
+                    <img src="assets/chan-dung-f1.jpg" alt="Poster Chân dung F1 của tôi - 8 tiêu chí tuyển dụng Team Anh Khoa" loading="lazy" />
+                  </a>
+                  <div class="portrait-poster-foot">
+                    <span style="font-size:12px;font-weight:700;color:var(--text-sec)">📌 Poster tuyển F1 Team Anh Khoa</span>
+                    <div style="display:flex;gap:6px">
+                      <a class="lk-btn lk-btn-soft" style="padding:5px 10px;font-size:12px" href="assets/chan-dung-f1.jpg" download="Chan_Dung_F1_Team_Khoa.jpg">⬇️ Tải ảnh</a>
+                      <button type="button" class="lk-btn lk-btn-primary" style="padding:5px 10px;font-size:12px" data-copy-combo="recruit">📋 Copy bài tuyển F1</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="score-banner">
+                    <div>
+                      <div style="font-size:11.5px;font-weight:800;color:var(--gold);text-transform:uppercase">CHẤM ĐIỂM ĐỘ KHỚP CHÂN DUNG F1</div>
+                      <div style="font-size:14.5px;font-weight:800;color:#713f12;margin-top:2px">${verdict}</div>
+                    </div>
+                    <div style="text-align:right">
+                      <div class="mono" style="font-size:22px;font-weight:800;color:var(--primary-dark)">${totalChecked}/8 tiêu chí</div>
+                      <div style="font-size:11.5px;font-weight:700;color:var(--text-sec)">Top 4 ưu tiên: <strong>${top4Checked}/4</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="criteria-list">
+                    ${F1_CRITERIA.map((c) => {
+                      const isOn = Boolean(state.checkedCriteria[c.num]);
+                      return `
+                        <button type="button" class="criteria-card ${isOn ? "checked" : ""}" data-toggle-criteria="${c.num}">
+                          <div class="criteria-head">
+                            <div style="display:flex;align-items:center;gap:8px">
+                              <span class="criteria-num" style="background:${c.color}">${c.num}</span>
+                              <div>
+                                <div style="font-weight:800;font-size:13px;color:var(--text);line-height:1.3">${c.title}</div>
+                                ${c.priority ? `<span style="font-size:10.5px;font-weight:800;color:${c.color}">★ ${c.priority}</span>` : ""}
+                              </div>
+                            </div>
+                            <span class="criteria-check">${isOn ? "✓" : ""}</span>
+                          </div>
+                          <ul class="criteria-bullets">
+                            ${c.bullets.map((b) => `<li>${b}</li>`).join("")}
+                          </ul>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            `;
+          })()}
+        </div>
+
         <!-- Nutrition Advisor Section (TopaPro · VHealth · Genecel Max) -->
         <div id="dinh-duong" style="margin-top:34px;scroll-margin-top:76px">
           <div class="sec-kicker">Tư vấn gói dinh dưỡng thực tế · Không phải ăn cho ngon, mà ăn cho khỏe!</div>
@@ -860,6 +992,14 @@
       };
     });
 
+    document.querySelectorAll("[data-toggle-criteria]").forEach((btn) => {
+      btn.onclick = () => {
+        const num = parseInt(btn.dataset.toggleCriteria, 10);
+        state.checkedCriteria[num] = !state.checkedCriteria[num];
+        render();
+      };
+    });
+
     const bottomCopy = document.getElementById("btn-copy-lk-bottom");
     if (bottomCopy) bottomCopy.onclick = copyShareUrl;
 
@@ -891,6 +1031,20 @@
             "\"Bên mình kết hợp Đông y Việt Nam với công nghệ hiện đại (Bio-Quantum, Enzyme, DeltaImmune) cho sức khỏe chủ động và xây dòng tiền hệ thống. Hiện bạn đang ưu tiên sức khỏe hay muốn tìm thêm nguồn dòng tiền làm chủ thời gian?\"\n\n" +
             "3) Mẫu chốt hẹn 15 phút:\n" +
             "\"Nhắn vài dòng khó thấy hết điểm hay của cơ chế cộng dồn không giới hạn, có thừa kế và tầng đáy có tiền liền. Hôm nay hoặc mai bạn rảnh 15 phút cà phê/Zoom không, mình mở bảng số liệu thực tế cho bạn xem nhé!\"",
+          recruit:
+            "🎯 BẠN CÓ PHẢI LÀ F1 ĐỒNG HÀNH CÙNG KHOA?\n" +
+            "Cùng nhau phát triển: Sức khỏe tốt · Thu nhập tốt · Mối quan hệ tốt · Cuộc sống ý nghĩa!\n\n" +
+            "Khoa đang tìm đồng đội F1 trực tiếp (ưu tiên khớp 4 tiêu chí đầu):\n" +
+            "1️⃣ Trẻ, khỏe, đẹp (20–45 tuổi), yêu vận động, tích cực\n" +
+            "2️⃣ Khả năng tự học cao, tư duy mở (WHY → HOW)\n" +
+            "3️⃣ Khát khao làm giàu, yêu dòng tiền thụ động & mô hình MLM\n" +
+            "4️⃣ Tôn trọng, yêu quý nhau, muốn hợp tác lâu dài\n" +
+            "5️⃣ Nói ít – làm nhiều, hành động mạnh mẽ\n" +
+            "6️⃣ Làm việc độc lập, chủ động thời gian\n" +
+            "7️⃣ Có tâm cho đi, lan tỏa giá trị thật\n" +
+            "8️⃣ Dám bước ra khỏi vùng an toàn để thay đổi bản thân\n\n" +
+            "👉 Tìm hiểu chi tiết dự án Liên Kết Nhiệm Màu & tự chấm điểm độ khớp tại đây:\n" +
+            "https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#chan-dung-f1",
         };
         const text = templates[key] || "";
         try {
