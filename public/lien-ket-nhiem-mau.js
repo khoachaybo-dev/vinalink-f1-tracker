@@ -449,33 +449,40 @@
 
     return `
       <section id="phep-nhan" class="lk-section">
-        <div class="sec-kicker">Sức mạnh của cấp số nhân · Không cần tuyển hàng trăm người!</div>
-        <h2 class="sec-title">🚀 Phép Nhân 2: Mỗi Người Giúp Đúng 2 Người → 12 Tầng = 8.190 Người</h2>
+        <div class="sec-kicker">Tuyển người như hơi thở · Mỗi tháng 1 người × 12 tháng = Lên vị trí cao nhất!</div>
+        <h2 class="sec-title">🚀 Phép Nhân 12 Tháng: Mỗi Tháng Tuyển 1 Người & Dạy Tuyến Dưới Làm Y Hệt</h2>
         <p class="sec-desc">
-          Có doanh nghiệp truyền thống nào mà mỗi người chỉ cần tìm ra <strong>2 người đồng hành nghiêm túc</strong> rồi sao chép y hệt? Hãy kéo thanh trượt bên dưới để xem sức mạnh khi mỗi người chỉ nhân bản ra đúng 2 người làm việc!
+          <strong>Bí quyết cực đơn giản ai cũng làm được:</strong> Mỗi tháng bạn chỉ cần <strong>tuyển đúng 1 người làm việc nghiêm túc</strong>, rồi chỉ cho tuyến dưới <strong>tuyển đúng 1 người giống mình</strong>. Duy trì đều đặn như hơi thở — sau đúng <strong>12 tháng</strong>, cấp số nhân sẽ đưa bạn chạm tới <strong>vị trí cao nhất (👑 Ambassador)</strong>!
         </p>
+
+        <div class="callout-quote" style="margin-top:12px;margin-bottom:4px">
+          <div style="font-size:24px">🫁</div>
+          <div>
+            <strong>Khẩu quyết hành động Team Anh Khoa:</strong> <em>"<strong>Tuyển người như hơi thở</strong> — tập trung luyện sắc bén nhất 1 kỹ năng: <strong>MỜI NGƯỜI ĐẾN NGỒI NGHE</strong> (Zoom / cà phê / sự kiện). Mỗi tháng ra 1 người và sao chép y hệt xuống tuyến dưới → <strong>12 tháng lên vị trí cao nhất!</strong>"</em>
+          </div>
+        </div>
 
         <div class="mult-grid">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <strong>Kéo chọn số tầng sao chép (1 → 12 tầng):</strong>
-              <span class="mono" style="font-size:18px;font-weight:800;color:var(--primary)">Tầng ${lv}</span>
+              <strong>Kéo xem hành trình 12 tháng sao chép (Tháng 1 → Tháng 12):</strong>
+              <span class="mono" style="font-size:18px;font-weight:800;color:var(--primary)">Tháng ${lv}</span>
             </div>
             <input type="range" class="mult-slider" id="mult-slider" min="1" max="12" step="1" value="${lv}" />
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px">
-              <span>Tầng 1 (2 người)</span>
-              <span>Tầng 4 (Manager)</span>
-              <span>Tầng 7 (Director)</span>
-              <span>Tầng 12 (8.190 người)</span>
+              <span>Tháng 1 (2 người)</span>
+              <span>Tháng 4 (Manager)</span>
+              <span>Tháng 7 (Director)</span>
+              <span>Tháng 12 (Ambassador)</span>
             </div>
 
             <div class="mult-stats">
               <div class="mult-stat">
-                <div class="mult-stat-label">SỐ NGƯỜI RIÊNG TẦNG ${lv}</div>
+                <div class="mult-stat-label">NGƯỜI MỚI RIÊNG THÁNG ${lv}</div>
                 <div class="mult-stat-val">${fmt(cur.count)} người</div>
               </div>
               <div class="mult-stat">
-                <div class="mult-stat-label">TỔNG ĐỘI NHÓM CỘNG DỒN</div>
+                <div class="mult-stat-label">TỔNG ĐỘI NHÓM SAU ${lv} THÁNG</div>
                 <div class="mult-stat-val" style="color:var(--gold)">${fmt(cur.cumulative)} người</div>
               </div>
               <div class="mult-stat">
@@ -489,19 +496,19 @@
             </div>
 
             <div style="margin-top:14px;padding:12px 14px;border-radius:11px;background:var(--gold-soft);border:1px solid var(--gold-border);font-size:13px;color:#713f12">
-              <strong>Danh hiệu tương ứng ở Tầng ${lv}:</strong> ${rankReached}
+              <strong>Danh hiệu tương ứng ở Tháng ${lv}:</strong> ${rankReached}
             </div>
 
             <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
-              <button class="lk-btn" style="padding:5px 10px;font-size:12px" data-mult-set="1">Tầng 1 (2 người)</button>
-              <button class="lk-btn lk-btn-soft" style="padding:5px 10px;font-size:12px" data-mult-set="4">Tầng 4 (Manager)</button>
-              <button class="lk-btn lk-btn-soft" style="padding:5px 10px;font-size:12px" data-mult-set="7">Tầng 7 (Director)</button>
-              <button class="lk-btn lk-btn-gold" style="padding:5px 10px;font-size:12px" data-mult-set="12">👑 Tầng 12 (8.190 người · Ambassador)</button>
+              <button class="lk-btn" style="padding:5px 10px;font-size:12px" data-mult-set="1">Tháng 1 (2 người)</button>
+              <button class="lk-btn lk-btn-soft" style="padding:5px 10px;font-size:12px" data-mult-set="4">Tháng 4 (Manager)</button>
+              <button class="lk-btn lk-btn-soft" style="padding:5px 10px;font-size:12px" data-mult-set="7">Tháng 7 (Director)</button>
+              <button class="lk-btn lk-btn-gold" style="padding:5px 10px;font-size:12px" data-mult-set="12">👑 Tháng 12 (8.190 người · Ambassador)</button>
             </div>
           </div>
 
           <div class="card">
-            <div style="font-weight:800;font-size:14.5px;margin-bottom:10px">📈 Biểu đồ bùng nổ từ 2 người → 8.190 người (12 chu kỳ sao chép)</div>
+            <div style="font-weight:800;font-size:14.5px;margin-bottom:10px">📈 Biểu đồ 12 tháng: Mỗi tháng tuyển 1 người & dạy tuyến dưới làm giống mình</div>
             <div class="level-bars">
               ${rows
                 .map((r) => {
@@ -510,7 +517,7 @@
                   const isMilestone = r.level === 4 || r.level === 7 || r.level === 12;
                   return `
                     <div class="level-row" style="cursor:pointer;padding:3px 6px;border-radius:8px;background:${isActive ? "var(--primary-soft)" : "transparent"}" data-mult-set="${r.level}">
-                      <strong style="color:${isActive ? "var(--primary-dark)" : "var(--text-sec)"}">Tầng ${r.level}</strong>
+                      <strong style="color:${isActive ? "var(--primary-dark)" : "var(--text-sec)"}">Tháng ${r.level}</strong>
                       <div class="level-track">
                         <div class="level-fill ${isMilestone ? "gold" : ""}" style="width:${pct}%"></div>
                       </div>
@@ -521,7 +528,7 @@
                 .join("")}
             </div>
             <div style="margin-top:10px;font-size:12px;color:var(--text-muted)">
-              * Trong hành trình này, nếu <strong>8.190 người</strong> cùng tiêu dùng tích lũy lên Gói Vàng trong 1 năm (4.095 Vàng/nhánh = 40.950.000 CV/nhánh), bạn vượt xa chuẩn <strong>Ambassador (22.000.000 CV/nhánh)</strong> — và khác với cơ quan nhà nước, ở Vinalink <strong>KHÔNG GIỚI HẠN số lượng Ambassador</strong>!
+              * Chỉ cần duy trì kỷ luật <strong>mỗi tháng 1 người + dạy tuyến dưới tuyển 1 người giống mình</strong>, sau 12 tháng toàn đội đạt tới <strong>8.190 người</strong> (4.095 mã/nhánh) — vượt xa chuẩn <strong>👑 Ambassador (22.000.000 CV/nhánh)</strong> và ở Vinalink <strong>KHÔNG GIỚI HẠN số lượng Ambassador</strong>!
             </div>
           </div>
         </div>
@@ -591,23 +598,23 @@
         <div class="steps-4">
           <div class="step-card">
             <div class="step-num">1</div>
-            <strong>Kết nối & Làm quen</strong>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Mở rộng danh sách người quen & người lạ mỗi ngày (Zalo, Facebook, nhóm khởi nghiệp, thể thao, cà phê).</p>
+            <strong>Tuyển người như hơi thở</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Kết nối người quen & người lạ đều đặn mỗi ngày tự nhiên như hít thở (Zalo, Facebook, nhóm khởi nghiệp, thể thao, cà phê).</p>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
-            <strong>Tìm đúng đối tượng</strong>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Hỏi về mong muốn làm chủ thời gian, sức khỏe & dòng tiền — tìm người thực sự khao khát đổi tầng.</p>
+            <strong>Lọc đúng Chân dung F1</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Ưu tiên người trẻ khỏe 20–45, tự học tốt, tư duy mở (WHY→HOW), yêu dòng tiền & tôn trọng đồng hành lâu dài.</p>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
-            <strong>Mời tìm hiểu Dự án A–Z</strong>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)"><strong>Bán Dự Án Liên Kết Nhiệm Màu</strong> (gửi ngay trang web này + trang Case Study 05/2027), kết nối 1–1 cùng anh Khoa.</p>
+            <strong>Luyện kỹ năng Mời đến Ngồi nghe</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Không cần tự nói dài dòng — luyện sắc bén nhất 1 kỹ năng: <strong>mời người đến ngồi nghe chia sẻ dự án</strong> (cà phê/Zoom/sự kiện) cùng anh Khoa!</p>
           </div>
           <div class="step-card">
             <div class="step-num">4</div>
-            <strong>Hợp lực sao chép 2 F1</strong>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)"><strong>Đầu tháng phân công ai giúp ai:</strong> 7 người cùng hợp sức giúp 1 đồng đội tìm đủ 2 F1 làm việc — không ai đi một mình!</p>
+            <strong>Sao chép 1 người/tháng × 12 tháng</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">Mỗi tháng tuyển 1 người & chỉ tuyến dưới tuyển 1 người giống mình (đồng đội hợp lực đầu tháng) → <strong>12 tháng lên vị trí cao nhất!</strong></p>
           </div>
         </div>
 
