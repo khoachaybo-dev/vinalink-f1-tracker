@@ -153,8 +153,9 @@
                   <text x="265" y="130" fill="#9a3412">F1-4</text>
                   <circle cx="335" cy="126" r="20" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
                   <text x="335" y="130" fill="#9a3412">F1-5</text>
-                  <circle cx="405" cy="126" r="20" fill="#fee2e2" stroke="#be123c" stroke-width="1.5"/>
-                  <text x="405" y="130" fill="#be123c">Đồng cấp</text>
+                  <circle cx="405" cy="126" r="24" fill="#fee2e2" stroke="#be123c" stroke-width="1.5"/>
+                  <text x="405" y="124" fill="#be123c" font-size="9.5">Đồng</text>
+                  <text x="405" y="135" fill="#be123c" font-size="9.5">cấp</text>
                 </g>
                 <!-- Warning note -->
                 <rect x="26" y="164" width="408" height="40" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
@@ -196,19 +197,19 @@
                 <rect x="275" y="80" width="120" height="32" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.8"/>
                 <text x="335" y="100" text-anchor="middle" fill="#713f12" font-size="11.5" font-weight="800" font-family="Be Vietnam Pro">🥇 F1 Phải (Vàng)</text>
                 <!-- Level 2 -->
-                <g font-family="Be Vietnam Pro" font-size="10.5" font-weight="700" text-anchor="middle">
-                  <rect x="33" y="138" width="84" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
-                  <text x="75" y="154" fill="#0369a1">F2 · Hỗ trợ sâu</text>
-                  <rect x="133" y="138" width="84" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
-                  <text x="175" y="154" fill="#0369a1">F2 · Cộng dồn</text>
-                  <rect x="243" y="138" width="84" height="24" rx="8" fill="#f3e8ff" stroke="#7c3aed"/>
-                  <text x="285" y="154" fill="#6d28d9">F2 · Hợp lực</text>
-                  <rect x="343" y="138" width="84" height="24" rx="8" fill="#f3e8ff" stroke="#7c3aed"/>
-                  <text x="385" y="154" fill="#6d28d9">F2 · Không giới hạn</text>
+                <g font-family="Be Vietnam Pro" font-size="10" font-weight="700" text-anchor="middle">
+                  <rect x="24" y="138" width="96" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+                  <text x="72" y="154" fill="#0369a1">F2 · Hỗ trợ sâu</text>
+                  <rect x="128" y="138" width="96" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+                  <text x="176" y="154" fill="#0369a1">F2 · Cộng dồn</text>
+                  <rect x="236" y="138" width="96" height="24" rx="8" fill="#f3e8ff" stroke="#7c3aed"/>
+                  <text x="284" y="154" fill="#6d28d9">F2 · Hợp lực</text>
+                  <rect x="340" y="138" width="96" height="24" rx="8" fill="#f3e8ff" stroke="#7c3aed"/>
+                  <text x="388" y="154" fill="#6d28d9">F2 · Vô hạn tầng</text>
                 </g>
                 <!-- Highlight note -->
-                <rect x="26" y="172" width="408" height="34" rx="10" fill="#e8f7ef" stroke="#9be0bd"/>
-                <text x="230" y="193" text-anchor="middle" fill="#065f37" font-size="11.5" font-weight="800" font-family="Be Vietnam Pro">✅ Chỉ xây 2 nhánh · Điểm cộng dồn vô hạn · Tuyến trên đặt người hỗ trợ xuống sâu!</text>
+                <rect x="16" y="172" width="428" height="34" rx="10" fill="#e8f7ef" stroke="#9be0bd"/>
+                <text x="230" y="193" text-anchor="middle" fill="#065f37" font-size="10.8" font-weight="800" font-family="Be Vietnam Pro">✅ Chỉ xây 2 nhánh · Điểm cộng dồn · Tuyến trên đặt người hỗ trợ xuống sâu!</text>
               </svg>
             </div>
 
