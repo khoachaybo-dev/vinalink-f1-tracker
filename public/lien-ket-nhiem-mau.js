@@ -672,10 +672,38 @@
 
         <div id="faq" style="margin-top:34px;scroll-margin-top:76px">
           <div class="sec-kicker">Bộ FAQ giải đáp thắc mắc sức khỏe & Tâm thế văn minh (F1 dùng ngay khi đi chia sẻ)</div>
-          <h3 style="margin:0;font-size:19px;font-weight:800">💬 10 Câu Hỏi & Câu Trả Lời Thực Chiến (Sức Khỏe · Sản Phẩm · Mô Hình)</h3>
+          <h3 style="margin:0;font-size:19px;font-weight:800">💬 11 Câu Hỏi & Câu Trả Lời Thực Chiến (Sức Khỏe · Kịch Bản Mở Lời · Mô Hình)</h3>
         </div>
 
         <div class="qa-grid">
+          <div class="qa-card wide" style="border-color:var(--primary-border);background:linear-gradient(180deg,#f5fcf8 0%,#ffffff 100%)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div class="qa-q" style="margin-bottom:0">🔥 FAQ Thực Chiến: Khách hỏi "Công ty gì? Sản phẩm gì?" — Trả lời sao để dẫn dắt tự nhiên?</div>
+              <button type="button" class="lk-btn lk-btn-soft" style="padding:5px 11px;font-size:12px" data-copy-combo="open3">📋 Copy 3 câu trả lời mở</button>
+            </div>
+            <p class="qa-a"><strong>Nguyên tắc vàng:</strong> Đừng vội tuôn một tràng tên công ty & danh sách sản phẩm qua tin nhắn khiến khách vội phán xét! Hãy dùng <strong>3 câu trả lời mở</strong> để gợi tò mò và <strong>hỏi ngược lại</strong> nhằm nắm đúng nhu cầu của khách:</p>
+            <div class="combo-strip" style="margin-top:12px">
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">🇻🇳 Câu mở 1 (Mẫu chuẩn Anh Khoa — Công ty Việt Nam)</strong>
+                <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">
+                  <em>"Mình đang làm cho một công ty chăm sóc sức khỏe của <strong>Việt Nam 🇻🇳</strong> (uy tín từ 2006, 1 trong 14 công ty hợp pháp). <strong>Trước giờ bạn đã từng làm hay tìm hiểu công ty Việt Nam nào chưa?</strong>"</em>
+                </p>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">🎯 Câu mở 2 (Gợi nhu cầu: Khỏe hay Dòng tiền?)</strong>
+                <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">
+                  <em>"Bên mình kết hợp Đông y Việt Nam với công nghệ hiện đại (Bio-Quantum, Enzyme, DeltaImmune) cho sức khỏe chủ động và xây hệ thống dòng tiền. <strong>Hiện bạn đang ưu tiên tìm giải pháp sức khỏe hay muốn thêm nguồn thu nhập làm chủ thời gian?</strong>"</em>
+                </p>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">☕ Câu mở 3 (Chốt hẹn 15 phút xem số liệu thật)</strong>
+                <p style="margin:6px 0 0;font-size:13px;color:var(--text-sec)">
+                  <em>"Nhắn vài dòng khó thấy hết cái hay của cơ chế <strong>cộng dồn không reset, có thừa kế và tầng đáy có tiền liền</strong> lắm. <strong>Hôm nay hoặc mai bạn rảnh 15 phút cà phê/Zoom không, mình mở bảng số liệu thực tế cho xem rồi bạn tự chọn nhé!</strong>"</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div class="qa-card wide">
             <div class="qa-q">1. "Thức khuya ảnh hưởng thế nào tới sức khỏe? Người hay thức khuya cần bổ sung dinh dưỡng gì?"</div>
             <p class="qa-a">Thức khuya (thường đi kèm thiếu ngủ hoặc lệch nhịp sinh học) tác động trực tiếp lên gần như toàn bộ cơ thể — từ não bộ, làn da đến hệ miễn dịch và chuyển hóa:</p>
@@ -855,6 +883,14 @@
           daily:
             "Chị cứ trải nghiệm liên tục 7 ngày bộ dinh dưỡng Vinalink (Đạm TopaPro + Bữa ăn VHealth Socola/Trà xanh + Genecel® Max) nha, rồi chị tự cảm nhận so với sản phẩm Mỹ chị đang dùng.\n" +
             "Đây không phải ăn cho ngon, mà là ăn cho khỏe — đặc biệt khả năng bổ sung đạm tế bào và hỗ trợ đào thải độc tố rất tốt luôn ạ!",
+          open3:
+            "3 CÂU TRẢ LỜI MỞ KHI KHÁCH HỎI 'CÔNG TY GÌ? SẢN PHẨM GÌ?':\n\n" +
+            "1) Mẫu công ty Việt Nam:\n" +
+            "\"Mình đang làm cho một công ty chăm sóc sức khỏe của Việt Nam 🇻🇳 (hoạt động hợp pháp từ 2006). Trước giờ bạn đã từng làm hay tìm hiểu công ty Việt Nam nào chưa?\"\n\n" +
+            "2) Mẫu gợi đúng nhu cầu:\n" +
+            "\"Bên mình kết hợp Đông y Việt Nam với công nghệ hiện đại (Bio-Quantum, Enzyme, DeltaImmune) cho sức khỏe chủ động và xây dòng tiền hệ thống. Hiện bạn đang ưu tiên sức khỏe hay muốn tìm thêm nguồn dòng tiền làm chủ thời gian?\"\n\n" +
+            "3) Mẫu chốt hẹn 15 phút:\n" +
+            "\"Nhắn vài dòng khó thấy hết điểm hay của cơ chế cộng dồn không giới hạn, có thừa kế và tầng đáy có tiền liền. Hôm nay hoặc mai bạn rảnh 15 phút cà phê/Zoom không, mình mở bảng số liệu thực tế cho bạn xem nhé!\"",
         };
         const text = templates[key] || "";
         try {
