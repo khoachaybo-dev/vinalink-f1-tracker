@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/manager", "destination": "/manager.html" }
+    { "source": "/manager", "destination": "/manager.html" },
+    { "source": "/lien-ket-nhiem-mau", "destination": "/lien-ket-nhiem-mau.html" }
   ],
   "headers": [
     {
