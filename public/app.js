@@ -899,6 +899,7 @@
                 : ""
             }
             <button class="btn btn-sm" data-action="refresh" title="Làm mới dữ liệu từ Cloud">🔄 Làm mới</button>
+            <a class="btn btn-soft btn-sm" href="cai-dat-nao-bo" target="_blank" title="Mở trang Cài đặt não bộ 3 thời điểm vàng">🧠 Não bộ</a>
             <a class="btn btn-soft btn-sm" href="lien-ket-nhiem-mau" target="_blank" title="Mở trang Dự án Liên Kết Nhiệm Màu (so sánh HBL/Amway vs Vinalink) gửi F1">✨ Liên Kết Nhiệm Màu</a>
             <a class="btn btn-gold btn-sm" href="manager" target="_blank" title="Mở trang Case Study Lộ trình Manager 05/2027 để gửi cho đội nhóm & khách">🏆 Lộ trình Manager</a>
             <button class="btn btn-sm" data-action="open-ledger">📊 Sổ công nợ F1</button>

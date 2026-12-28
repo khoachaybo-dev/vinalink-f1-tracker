@@ -3,7 +3,8 @@
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/manager", "destination": "/manager.html" },
-    { "source": "/lien-ket-nhiem-mau", "destination": "/lien-ket-nhiem-mau.html" }
+    { "source": "/lien-ket-nhiem-mau", "destination": "/lien-ket-nhiem-mau.html" },
+    { "source": "/cai-dat-nao-bo", "destination": "/cai-dat-nao-bo.html" }
   ],
   "headers": [
     {
