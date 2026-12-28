@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/manager", "destination": "/manager.html" }
+  ],
   "headers": [
     {
       "source": "/(.*\\.(?:html|js|css))",
