@@ -551,49 +551,198 @@
           </div>
         </div>
 
-        <div id="faq" style="margin-top:26px;scroll-margin-top:76px">
-          <div class="sec-kicker">Bộ FAQ giải đáp thắc mắc & Tâm thế văn minh (F1 dùng ngay khi đi chia sẻ)</div>
-          <h3 style="margin:0;font-size:19px;font-weight:800">💬 8 Câu Hỏi & Câu Trả Lời Mở Khóa Tư Duy Khi Trò Chuyện Với Bạn Bè</h3>
+        <!-- Nutrition Advisor Section (TopaPro · VHealth · Genecel Max) -->
+        <div id="dinh-duong" style="margin-top:34px;scroll-margin-top:76px">
+          <div class="sec-kicker">Tư vấn gói dinh dưỡng thực tế · Không phải ăn cho ngon, mà ăn cho khỏe!</div>
+          <h2 class="sec-title">🥗 Bộ Gói Dinh Dưỡng Nền Tảng (Rụng Tóc · Thức Khuya · Thiếu Đạm)</h2>
+          <p class="sec-desc">
+            <strong>Protein (Đạm) là thành phần không thể thiếu của mọi tế bào</strong> — đa số bữa ăn hằng ngày của chúng ta đều thiếu đạm và vi chất. Kết hợp đúng bộ <strong>TopaPro + VHealth + Genecel® Max</strong> dùng đều mỗi ngày (như ăn cơm) giúp cơ thể khỏe từ gốc, hỗ trợ giảm rụng tóc & phục hồi cho người hay thức khuya!
+          </p>
+
+          <div class="nutri-grid">
+            <div class="nutri-prod-card featured">
+              <div class="nutri-img-row">
+                <img src="assets/products/topapro.jpg" alt="Thực phẩm bổ sung TopaPro" loading="lazy" />
+              </div>
+              <div class="nutri-body">
+                <span class="nutri-tag">⭐ Đạm Tế Bào · Chống Rụng Tóc</span>
+                <h4 class="nutri-title">Thực Phẩm Bổ Sung TOPAPRO</h4>
+                <p style="margin:0;font-size:13px;color:var(--text-sec)">
+                  Bổ sung nguồn <strong>Đạm (Protein) thiết yếu</strong> cho mọi tế bào trong cơ thể. Đặc biệt phù hợp người hay <strong>rụng tóc</strong> (tóc cấu tạo từ protein keratin), người ăn uống thiếu đạm, mệt mỏi, cần phục hồi thể lực.
+                </p>
+                <div class="nutri-price-row">
+                  <div>
+                    <div>Giá lẻ: <strong class="mono">682.364đ</strong></div>
+                    <div style="color:var(--primary);font-weight:800">Thành viên: <span class="mono">603.818đ</span></div>
+                  </div>
+                  <strong class="mono" style="color:var(--gold);font-size:14px">220 CV</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="nutri-prod-card featured">
+              <div class="nutri-img-row">
+                <img src="assets/products/vhealth-socola.jpg" alt="VHealth Hương Socola" loading="lazy" />
+                <img src="assets/products/vhealth-traxanh.jpg" alt="VHealth Hương Trà Xanh" loading="lazy" />
+              </div>
+              <div class="nutri-body">
+                <span class="nutri-tag">🍫🍵 Bữa Ăn Dinh Dưỡng Cân Bằng</span>
+                <h4 class="nutri-title">Thực Phẩm Bổ Sung VHEALTH (Socola / Trà Xanh)</h4>
+                <p style="margin:0;font-size:13px;color:var(--text-sec)">
+                  Bữa ăn dinh dưỡng lành mạnh giàu vitamin, khoáng chất và chất xơ. Hỗ trợ kiểm soát cơn <strong>thèm đồ ngọt/tinh bột ở người thức khuya</strong>, hỗ trợ tiêu hóa, chuyển hóa & đào thải độc tố nhẹ nhàng.
+                </p>
+                <div class="nutri-price-row">
+                  <div>
+                    <div>Giá lẻ: <strong class="mono">652.909đ</strong></div>
+                    <div style="color:var(--primary);font-weight:800">Thành viên: <span class="mono">567.491đ</span></div>
+                  </div>
+                  <strong class="mono" style="color:var(--gold);font-size:14px">207 CV</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="nutri-prod-card">
+              <div class="nutri-img-row">
+                <img src="assets/products/genecel-max.jpg" alt="TPBVSK Genecel Max" loading="lazy" />
+              </div>
+              <div class="nutri-body">
+                <span class="nutri-tag">🛡️ Đề Kháng · Phục Hồi Thức Khuya</span>
+                <h4 class="nutri-title">TPBVSK GENECEL® MAX</h4>
+                <p style="margin:0;font-size:13px;color:var(--text-sec)">
+                  Chứa <strong>DeltaImmune®</strong> hỗ trợ tăng cường sức đề kháng, chống oxy hóa và hạn chế lão hóa — cực kỳ cần thiết cho người thường xuyên <strong>thức khuya, stress, dễ ốm vặt & da xuống sắc</strong>.
+                </p>
+                <div class="nutri-price-row">
+                  <div>
+                    <div>Giá lẻ: <strong class="mono">520.363đ</strong></div>
+                    <div style="color:var(--primary);font-weight:800">Thành viên: <span class="mono">464.400đ</span></div>
+                  </div>
+                  <strong class="mono" style="color:var(--gold);font-size:14px">170 CV</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="combo-strip">
+            <div class="combo-card">
+              <span class="nutri-tag" style="background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary-border)">GÓI 1 · NGƯỜI HAY RỤNG TÓC & THIẾU ĐẠM</span>
+              <h4>💇‍♀️ Combo Đạm & Dinh Dưỡng (TopaPro + VHealth)</h4>
+              <div style="font-size:13px;color:var(--text-sec)">
+                • 1 hộp <strong>TopaPro</strong> (bổ sung Protein nuôi tế bào & chân tóc)<br/>
+                • 1 hộp <strong>VHealth</strong> (Socola hoặc Trà xanh — bổ sung vi chất nền tảng)<br/>
+                • Gợi ý: Trải nghiệm đều đặn tối thiểu <strong>7–30 ngày liên tục</strong>.
+              </div>
+              <div style="font-size:12.5px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border)">
+                Giá lẻ: <strong class="mono">1.335.273đ</strong> · Thành viên: <strong class="mono" style="color:var(--primary)">1.171.309đ</strong> · <strong class="mono" style="color:var(--gold)">427 CV</strong>
+              </div>
+              <button type="button" class="lk-btn lk-btn-soft" style="width:100%;font-size:12.5px" data-copy-combo="hair">💬 Copy mẫu tư vấn Rụng tóc gửi Zalo</button>
+            </div>
+
+            <div class="combo-card">
+              <span class="nutri-tag">GÓI 2 · NGƯỜI THỨC KHUYA, STRESS & MIỄN DỊCH YẾU</span>
+              <h4>🌙 Combo Phục Hồi Toàn Diện (TopaPro + VHealth + Genecel)</h4>
+              <div style="font-size:13px;color:var(--text-sec)">
+                • 1 <strong>TopaPro</strong> + 1 <strong>VHealth</strong> (ổn định năng lượng, đỡ thèm ăn khuya)<br/>
+                • 1 <strong>Genecel® Max</strong> (bảo vệ miễn dịch & chống lão hóa da do cortisol)<br/>
+                • Kết hợp uống đủ nước & ngủ sớm hơn 30–60 phút mỗi tối.
+              </div>
+              <div style="font-size:12.5px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border)">
+                Giá lẻ: <strong class="mono">1.855.636đ</strong> · Thành viên: <strong class="mono" style="color:var(--primary)">1.635.709đ</strong> · <strong class="mono" style="color:var(--gold)">597 CV</strong>
+              </div>
+              <button type="button" class="lk-btn lk-btn-gold" style="width:100%;font-size:12.5px" data-copy-combo="sleep">💬 Copy mẫu tư vấn Thức khuya gửi Zalo</button>
+            </div>
+
+            <div class="combo-card">
+              <span class="nutri-tag" style="background:var(--blue-soft);color:var(--blue);border-color:var(--blue-border)">GÓI 3 · CÔNG THỨC KHỎE CHỦ ĐỘNG MỖI NGÀY</span>
+              <h4>💪 Lịch Dùng Chuẩn Team Anh Khoa ("Dùng Đều Như Cơm")</h4>
+              <div style="font-size:13px;color:var(--text-sec)">
+                • Mỗi ngày dùng đều: <strong>2 gói Đạm TopaPro + 4 gói VHealth + 4 viên Genecel® Max</strong> → khỏe toàn diện, khỏi suy nghĩ!<br/>
+                • Bán cho chính mình trước để có năng lượng thật, làn da thật và câu chuyện trải nghiệm thật!
+              </div>
+              <div style="font-size:12.5px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border)">
+                Tích lũy nhanh lên <strong>Đồng / Bạc / Vàng</strong> ngay từ chính nhu cầu khỏe của gia đình!
+              </div>
+              <button type="button" class="lk-btn lk-btn-primary" style="width:100%;font-size:12.5px" data-copy-combo="daily">💬 Copy mẫu tư vấn 7 ngày trải nghiệm</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+            * Lưu ý: Thực phẩm bảo vệ sức khỏe / Thực phẩm bổ sung không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.
+          </div>
+        </div>
+
+        <div id="faq" style="margin-top:34px;scroll-margin-top:76px">
+          <div class="sec-kicker">Bộ FAQ giải đáp thắc mắc sức khỏe & Tâm thế văn minh (F1 dùng ngay khi đi chia sẻ)</div>
+          <h3 style="margin:0;font-size:19px;font-weight:800">💬 10 Câu Hỏi & Câu Trả Lời Thực Chiến (Sức Khỏe · Sản Phẩm · Mô Hình)</h3>
         </div>
 
         <div class="qa-grid">
+          <div class="qa-card wide">
+            <div class="qa-q">1. "Thức khuya ảnh hưởng thế nào tới sức khỏe? Người hay thức khuya cần bổ sung dinh dưỡng gì?"</div>
+            <p class="qa-a">Thức khuya (thường đi kèm thiếu ngủ hoặc lệch nhịp sinh học) tác động trực tiếp lên gần như toàn bộ cơ thể — từ não bộ, làn da đến hệ miễn dịch và chuyển hóa:</p>
+            <div class="sleep-cols">
+              <div class="sleep-box">
+                <strong style="color:var(--sun-accent)">⚡ Ảnh hưởng ngắn hạn (ngay ngày hôm sau)</strong>
+                <ul>
+                  <li><strong>Giảm tập trung & trí nhớ:</strong> Não bộ thiếu giấc ngủ sâu để dọn độc tố và củng cố trí nhớ, làm chậm phản xạ.</li>
+                  <li><strong>Tâm trạng thất thường:</strong> Vùng hạch hạnh nhân nhạy cảm hơn → dễ cáu gắt, lo âu, căng thẳng quá mức.</li>
+                  <li><strong>Da xuống sắc:</strong> Tăng hormone <em>cortisol</em> (stress), phá vỡ collagen & giảm giữ ẩm → quầng thâm mắt, da xỉn màu, dễ nổi mụn.</li>
+                  <li><strong>Thèm đồ ngọt & tinh bột:</strong> Rối loạn 2 hormone <em>ghrelin</em> (tăng) & <em>leptin</em> (giảm) → dễ thèm ăn khuya, tăng nạp năng lượng xấu.</li>
+                </ul>
+              </div>
+              <div class="sleep-box">
+                <strong style="color:var(--danger)">🩺 Ảnh hưởng dài hạn (nếu kéo dài thường xuyên)</strong>
+                <ul>
+                  <li><strong>Suy giảm hệ miễn dịch:</strong> Sản xuất ít tế bào miễn dịch & kháng thể → dễ cảm cúm, ốm vặt và lâu hồi phục.</li>
+                  <li><strong>Rối loạn chuyển hóa & tăng cân:</strong> Giảm độ nhạy insulin → tăng nguy cơ kháng insulin, tiểu đường type 2 và béo phì.</li>
+                  <li><strong>Tăng nguy cơ bệnh tim mạch:</strong> Nhịp sinh học đảo lộn khiến huyết áp & nhịp tim không được "nghỉ ngơi" đúng cách vào ban đêm.</li>
+                  <li><strong>💡 Gợi ý dinh dưỡng hỗ trợ:</strong> Bên cạnh ngủ sớm hơn, nên bổ sung bộ <strong>Đạm TopaPro + Bữa ăn VHealth (Socola/Trà xanh) + Genecel® Max</strong> để bù đạm tế bào, hạn chế thèm đồ ngọt và hỗ trợ đề kháng.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
           <div class="qa-card">
-            <div class="qa-q">1. "Sản phẩm Vinalink có thực sự tốt không? So với sản phẩm Mỹ thì sao?"</div>
+            <div class="qa-q">2. "Uống gì để giảm rụng tóc & khỏe tế bào từ bên trong? (Câu hỏi thực tế của F1 Hồng)"</div>
+            <p class="qa-a">Câu trả lời cốt lõi là <strong>Đạm (Protein)!</strong> <strong>Protein là thành phần không thể thiếu của mọi tế bào</strong> (sợi tóc cấu tạo chủ yếu từ keratin — một dạng protein), trong khi <strong>đa số chúng ta bị thiếu đạm</strong> trong bữa ăn hằng ngày. Giải pháp thực tế là bổ sung đều đặn <strong>Đạm TopaPro</strong> kết hợp <strong>VHealth (Socola / Trà xanh)</strong> giúp cơ thể đủ nguyên liệu nuôi tế bào và chân tóc chắc khỏe từ gốc.</p>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">3. "Sản phẩm Vinalink có thực sự tốt không? So với sản phẩm Mỹ thì sao?"</div>
             <p class="qa-a">Không cần tranh cãi lời qua tiếng lại: <strong>muốn biết tốt hay không, bạn cứ trực tiếp trải nghiệm rồi tự cảm nhận!</strong> Khi chia sẻ bán lẻ, hãy nói nhẹ nhàng: <em>"Chị cứ trải nghiệm liên tục <strong>7 ngày</strong> nha, rồi chị tự cảm nhận sản phẩm này so với sản phẩm Mỹ chị đang dùng. Đây không phải <strong>ăn cho ngon</strong>, mà là <strong>ăn cho khỏe</strong> — đặc biệt tính năng <strong>đào thải độc tố</strong> rất tốt luôn!"</em></p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">2. "Tại sao nên giữ thái độ văn minh, tôn trọng đồng nghiệp HBL / Amway?"</div>
+            <div class="qa-q">4. "Tại sao nên giữ thái độ văn minh, tôn trọng đồng nghiệp HBL / Amway?"</div>
             <p class="qa-a">Ở mình nhiều người hay mở miệng là thích tranh cãi hơn thua — nhưng đội ngũ của chúng ta chọn cách <strong>văn minh hơn, lịch sự hơn</strong>. <strong>HBL với Vinalink là đồng nghiệp cùng ngành</strong> chăm sóc sức khỏe, cần tôn trọng và giúp nhau cùng lan tỏa giá trị tốt đẹp. Ai thấy cơ chế nào hợp thế mạnh của mình thì <strong>cứ lựa rồi chọn</strong> trong sự vui vẻ!</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">3. "Tầm nhìn cốt lõi của Vinalink & bản chất thật sự của MLM là gì?"</div>
+            <div class="qa-q">5. "Tầm nhìn cốt lõi của Vinalink & bản chất thật sự của MLM là gì?"</div>
             <p class="qa-a">Như tâm huyết của <strong>Chủ tịch Nguyễn Xuân Hoàng</strong>: đây là <strong>kinh doanh tri thức, thông tin và giá trị</strong>, với khát vọng giúp người Việt Nam thay đổi chất lượng cuộc sống từ gốc. Bản chất cao nhất của <strong>MLM chính là Giáo dục</strong> — nâng tầm tư duy, sức khỏe và năng lực lãnh đạo cho từng con người.</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">4. "Tâm thế bán lẻ thế nào để khách trân trọng giá trị sản phẩm?"</div>
+            <div class="qa-q">6. "Tâm thế bán lẻ thế nào để khách trân trọng giá trị sản phẩm?"</div>
             <p class="qa-a"><strong>Đừng mang tư duy bán hàng kiểu cho tặng hay hạ giá!</strong> Thứ cho không người ta thường ít trân trọng và uống bữa đực bữa cái nên không thấy kết quả. <strong>Muốn người ta biết sản phẩm mình tốt thế nào, hãy bán đúng giá trị cao cấp của nó</strong> và chăm sóc sát để khách dùng đủ <strong>7 ngày liên tục</strong> tự cảm nhận sự thay đổi của cơ thể.</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">5. "Đa cấp có đáng ngại không? Sao tin công ty Việt Nam?"</div>
+            <div class="qa-q">7. "Đa cấp có đáng ngại không? Sao tin công ty Việt Nam?"</div>
             <p class="qa-a">Không hiểu bản chất mới ngại đa cấp! Tiếp thị mạng lưới là <strong>bán thông tin & chia sẻ trải nghiệm thật</strong>, cắt khâu trung gian để trả thưởng trực tiếp cho nhà phân phối. Ở xã hội nào phải theo luật nước đó: Việt Nam đã lọc từ hàng trăm công ty nay chỉ còn <strong>~14 doanh nghiệp được cấp phép hợp pháp</strong> — Vinalink Group tồn tại bền vững từ năm 2006 với nhà máy, viện nghiên cứu và hóa đơn đỏ minh bạch.</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">6. "Bạn tôi đang làm HBL / Amway thì đặt câu hỏi thế nào cho tinh tế?"</div>
+            <div class="qa-q">8. "Bạn tôi đang làm HBL / Amway thì đặt câu hỏi thế nào cho tinh tế?"</div>
             <p class="qa-a">Tuyệt đối không chê sản phẩm của họ! Chỉ đặt 1 câu hỏi chân thành: <em>"Khi anh chọn công ty đó, anh chọn <strong>xây dựng lối sống khỏe/bán lẻ</strong> hay chọn <strong>xây dựng hệ thống dòng tiền tự do</strong>?"</em> Nếu họ muốn xây hệ thống ít áp lực hơn, không bị đồng cấp và tầng đáy có tiền ngay (2 Vàng = 4.9tr), hãy gửi họ xem bảng so sánh ở trên!</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">7. "Vào gói Vàng ~25 triệu có phải đóng tiền rủi ro không?"</div>
+            <div class="qa-q">9. "Vào gói Vàng ~25 triệu có phải đóng tiền rủi ro không?"</div>
             <p class="qa-a"><strong>Hoàn toàn KHÔNG!</strong> Bạn khởi đầu ID <strong>0 đồng</strong>, không cần bỏ 1 cục ngay. 25 triệu là <strong>bạn mua sản phẩm chăm sóc sức khỏe cho chính mình và gia đình</strong> (tích lũy cộng dồn 1–3 tháng): vừa có sức khỏe hoàn hảo, vừa sở hữu vĩnh viễn vị trí NPP Vàng hưởng trọn 7 khoản hoa hồng!</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">8. "Tôi không giỏi bán hàng, chưa biết gì có làm được không?"</div>
+            <div class="qa-q">10. "Tôi không giỏi bán hàng, chưa biết gì có làm được không?"</div>
             <p class="qa-a">Càng không giỏi bán lẻ lại càng hợp <strong>kinh doanh hệ thống</strong>! Vì ở đây có sẵn <strong>quy trình sao chép + sự kiện đào tạo + đội nhóm hợp lực</strong> (đầu tháng phân công người hỗ trợ từng bạn) để biến người từ con số 0 từng bước trở thành Thủ lĩnh.</p>
           </div>
         </div>
@@ -676,6 +825,42 @@
 
     const bottomCopy = document.getElementById("btn-copy-lk-bottom");
     if (bottomCopy) bottomCopy.onclick = copyShareUrl;
+
+    document.querySelectorAll("[data-copy-combo]").forEach((btn) => {
+      btn.onclick = async () => {
+        const key = btn.dataset.copyCombo;
+        const templates = {
+          hair:
+            "Chào bạn 👋 Về vấn đề rụng tóc, mấu chốt rất nhiều người gặp là thiếu Đạm (Protein) vì Protein là thành phần không thể thiếu của mọi tế bào và sợi tóc.\n" +
+            "Mình gợi ý bạn trải nghiệm bộ đôi nền tảng của Vinalink:\n" +
+            "• 1 hộp Đạm TopaPro (682k lẻ / 603k thành viên · 220 CV)\n" +
+            "• 1 hộp Bữa ăn dinh dưỡng VHealth Socola hoặc Trà xanh (652k lẻ / 567k thành viên · 207 CV)\n" +
+            "Bạn cứ trải nghiệm đều liên tục 7 ngày để tự cảm nhận cơ thể nhẹ nhàng và khỏe hơn nhé!",
+          sleep:
+            "Chào bạn 👋 Thức khuya kéo dài ảnh hưởng trực tiếp tới trí nhớ, làn da (tăng cortisol phá collagen), dễ thèm đồ ngọt và làm suy giảm hệ miễn dịch.\n" +
+            "Bên cạnh việc ngủ sớm hơn, mình gợi ý bộ 3 phục hồi cho người hay thức khuya:\n" +
+            "• TopaPro (bổ sung đạm tế bào)\n" +
+            "• VHealth Socola/Trà xanh (bữa ăn cân bằng, giảm thèm ăn khuya & hỗ trợ đào thải độc tố)\n" +
+            "• Genecel® Max (tăng sức đề kháng & chống oxy hóa)\n" +
+            "Không phải ăn cho ngon mà ăn cho khỏe — bạn cứ dùng đều 7 ngày liên tục để tự cảm nhận nha!",
+          daily:
+            "Chị cứ trải nghiệm liên tục 7 ngày bộ dinh dưỡng Vinalink (Đạm TopaPro + Bữa ăn VHealth Socola/Trà xanh + Genecel® Max) nha, rồi chị tự cảm nhận so với sản phẩm Mỹ chị đang dùng.\n" +
+            "Đây không phải ăn cho ngon, mà là ăn cho khỏe — đặc biệt khả năng bổ sung đạm tế bào và hỗ trợ đào thải độc tố rất tốt luôn ạ!",
+        };
+        const text = templates[key] || "";
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast("💬 Đã copy mẫu tin tư vấn gói dinh dưỡng gửi Zalo!");
+      };
+    });
   }
 
   const topCopy = document.getElementById("btn-copy-lk-link");

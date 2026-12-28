@@ -727,6 +727,136 @@ body {
   margin: 0;
 }
 
+/* Nutrition Advisor & Product Combo Cards */
+.nutri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.nutri-prod-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.nutri-prod-card.featured {
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 8px 22px rgba(10, 125, 72, 0.1);
+}
+
+.nutri-img-row {
+  display: flex;
+  background: #eff9ec;
+  height: 185px;
+  overflow: hidden;
+}
+
+.nutri-img-row img {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nutri-body {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.nutri-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+}
+
+.nutri-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.nutri-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  margin-top: auto;
+}
+
+.combo-strip {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.combo-card {
+  background: linear-gradient(180deg, #f8fdf9 0%, #ffffff 100%);
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+  padding: 17px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.combo-card h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.qa-card.wide {
+  grid-column: 1 / -1;
+}
+
+.sleep-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.sleep-box {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.sleep-box ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-sec);
+}
+
 /* CTA Banner */
 .cta-banner {
   background: linear-gradient(135deg, #065f37 0%, #0f766e 100%);
@@ -764,7 +894,7 @@ body {
 
 /* Responsive */
 @media (max-width: 1080px) {
-  .hero-grid, .compare-grid, .instant-grid, .mult-grid, .qa-grid {
+  .hero-grid, .compare-grid, .instant-grid, .mult-grid, .qa-grid, .nutri-grid, .combo-strip, .sleep-cols {
     grid-template-columns: 1fr;
   }
   .legal-strip, .ladder-grid, .steps-4 {
