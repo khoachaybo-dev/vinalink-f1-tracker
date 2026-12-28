@@ -65,10 +65,98 @@
     },
   ];
 
+  const DEFAULT_MANTRA =
+    "Khoa sẽ lên chức Manager vào tháng 3/2027; có mức lương thụ động 20 triệu/tháng, được đi chơi thoải mái vẫn có tiền, có người yêu thương mình đi với mình.";
+  const BRAIN_SLOTS = [
+    { key: "morning", icon: "🌅", title: "Vừa thức dậy buổi sáng", sub: "Đọc to + hình dung rõ ràng ngay khi mở mắt (06:00)" },
+    { key: "noon", icon: "☀️", title: "Sau khi ăn buổi trưa", sub: "Nạp lại năng lượng tích cực & mục tiêu (12:30)" },
+    { key: "night", icon: "🌙", title: "Trước khi nhắm mắt đi ngủ", sub: "Cài thẳng vào tiềm thức trước giấc ngủ sâu (22:00)" },
+  ];
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function loadBrainState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("vnl_brain_mindset_v1") || "{}");
+      const tk = todayKey();
+      const checks = raw.date === tk && raw.checks ? raw.checks : { morning: false, noon: false, night: false };
+      return {
+        mantra: raw.mantra || DEFAULT_MANTRA,
+        date: tk,
+        checks,
+        streak: Number(raw.streak) || 0,
+        lastFullDate: raw.lastFullDate || "",
+      };
+    } catch (_) {
+      return { mantra: DEFAULT_MANTRA, date: todayKey(), checks: { morning: false, noon: false, night: false }, streak: 0, lastFullDate: "" };
+    }
+  }
+
+  function saveBrainState(b) {
+    try {
+      localStorage.setItem("vnl_brain_mindset_v1", JSON.stringify(b));
+    } catch (_) {}
+  }
+
+  function downloadMindsetIcs(mantra) {
+    const safeDesc = String(mantra || DEFAULT_MANTRA).replace(/\r?\n/g, " ").replace(/([,;\\])/g, "\\$1");
+    const today = todayKey().replace(/-/g, "");
+    const makeEvt = (uid, hhmm, summary) => [
+      "BEGIN:VEVENT",
+      `UID:${uid}@vinalink.khoachaybo.com`,
+      `DTSTART;TZID=Asia/Ho_Chi_Minh:${today}T${hhmm}00`,
+      `DTEND;TZID=Asia/Ho_Chi_Minh:${today}T${hhmm.slice(0, 2)}${String(parseInt(hhmm.slice(2), 10) + 5).padStart(2, "0")}00`,
+      "RRULE:FREQ=DAILY",
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${safeDesc}`,
+      "BEGIN:VALARM",
+      "TRIGGER:PT0M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${safeDesc}`,
+      "END:VALARM",
+      "END:VEVENT",
+    ].join("\r\n");
+
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Vinalink Team Khoa//Brain Mindset 3 Golden Times//VI",
+      makeEvt("mindset-morning", "0600", "🌅 Cài đặt não bộ (Sáng vừa thức dậy)"),
+      makeEvt("mindset-noon", "1230", "☀️ Cài đặt não bộ (Sau khi ăn trưa)"),
+      makeEvt("mindset-night", "2200", "🌙 Cài đặt não bộ (Trước khi nhắm mắt đi ngủ)"),
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Cai_Dat_Nao_Bo_3_Thoi_Diem_Vang.ics";
+    a.click();
+    showToast("📅 Đã tải file lịch nhắc hằng ngày (Sáng · Trưa · Tối) — mở trên điện thoại để cài báo thức!");
+  }
+
+  function speakMantra(text) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Trình duyệt này chưa hỗ trợ đọc giọng nói.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "vi-VN";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+    showToast("🔊 Đang đọc khẩu lệnh cài đặt tiềm thức...");
+  }
+
   const state = {
     multLevel: 4,      // 1..12 (Level 4 = 16 new / 30 total; Level 12 = 4096 new / 8190 total!)
     f1GoldCount: 2,    // Interactive "Tầng đáy có tiền liền" simulator: 2..8 F1 Vàng (chia đều 2 nhánh)
     checkedCriteria: { 1: true, 2: true, 3: true, 4: true },
+    brain: loadBrainState(),
+    editingMantra: false,
   };
 
   const fmt = (n) => (Number(n) || 0).toLocaleString("vi-VN");
@@ -690,6 +778,74 @@
           })()}
         </div>
 
+        <!-- Brain Mindset Installer (Cài Đặt Não Bộ — 3 Thời Điểm Vàng) -->
+        <div id="nao-bo" style="margin-top:34px;scroll-margin-top:76px">
+          <div class="sec-kicker">Sức mạnh tiềm thức · Lặp lại đều đặn 3 thời điểm vàng mỗi ngày</div>
+          <h2 class="sec-title">🧠 Cài Đặt Não Bộ & Khẩu Lệnh Mục Tiêu Hằng Ngày</h2>
+          <p class="sec-desc">
+            Tiềm thức tiếp nhận mạnh nhất ở <strong>3 thời điểm vàng</strong>: vừa thức dậy buổi sáng, sau bữa ăn trưa, và ngay trước khi nhắm mắt đi ngủ. Đọc to khẩu lệnh rõ ràng bằng cảm xúc hạnh phúc như đã đạt được — và bấm tick đủ 3/3 mỗi ngày!
+          </p>
+
+          ${(() => {
+            const b = state.brain;
+            const doneCount = BRAIN_SLOTS.filter((s) => b.checks[s.key]).length;
+            return `
+              <div class="brain-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                  <div style="font-size:12px;font-weight:800;color:#fde047;letter-spacing:0.06em;text-transform:uppercase">
+                    ✨ KHẨU LỆNH CÀI ĐẶT TIỀM THỨC HÔM NAY (${doneCount}/3 THỜI ĐIỂM VÀNG)
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                    ${b.streak > 0 ? `<span style="padding:3px 10px;border-radius:999px;background:rgba(253,224,71,0.2);border:1px solid #fde047;color:#fde047;font-size:12px;font-weight:800">🔥 Chuỗi ${b.streak} ngày</span>` : ""}
+                    <button type="button" class="lk-btn" style="padding:5px 10px;font-size:12px;background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff" data-brain-action="toggle-edit">
+                      ${state.editingMantra ? "✕ Đóng sửa" : "✏️ Sửa khẩu lệnh riêng"}
+                    </button>
+                  </div>
+                </div>
+
+                ${
+                  state.editingMantra
+                    ? `
+                      <form id="brain-mantra-form" style="margin:12px 0 16px;display:flex;flex-direction:column;gap:8px">
+                        <textarea name="mantra" rows="3" style="width:100%;padding:12px;border-radius:11px;border:1px solid #fde047;background:#fff;color:#15221b;font-family:inherit;font-size:14.5px;font-weight:600">${b.mantra}</textarea>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                          <button type="submit" class="lk-btn lk-btn-gold">💾 Lưu khẩu lệnh</button>
+                          <button type="button" class="lk-btn" data-brain-action="reset-default">↩️ Khôi phục mẫu Anh Khoa</button>
+                        </div>
+                      </form>
+                    `
+                    : `<blockquote class="brain-mantra">“${b.mantra}”</blockquote>`
+                }
+
+                <div class="brain-slots">
+                  ${BRAIN_SLOTS.map((s) => {
+                    const isDone = Boolean(b.checks[s.key]);
+                    return `
+                      <button type="button" class="brain-slot ${isDone ? "done" : ""}" data-brain-slot="${s.key}">
+                        <div>
+                          <div style="font-weight:800;font-size:14px">${s.icon} ${s.title}</div>
+                          <div style="font-size:11.5px;color:rgba(255,255,255,0.82);margin-top:2px">${s.sub}</div>
+                        </div>
+                        <span class="brain-slot-check">${isDone ? "✓" : ""}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="brain-actions">
+                  <div style="font-size:12.5px;color:rgba(255,255,255,0.88)">
+                    ${doneCount === 3 ? "🎉 Xuất sắc! Hôm nay đã cài đặt não bộ trọn vẹn cả 3 thời điểm vàng!" : "👉 Bấm tick sau mỗi lần đọc to khẩu lệnh (tự reset mỗi ngày mới)."}
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="lk-btn" style="padding:6px 12px;font-size:12.5px;background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff" data-brain-action="speak">🔊 Nghe đọc khẩu lệnh</button>
+                    <button type="button" class="lk-btn lk-btn-gold" style="padding:6px 12px;font-size:12.5px" data-brain-action="download-ics">📅 Cài lịch nhắc 3 giờ vàng (.ics)</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })()}
+        </div>
+
         <!-- Nutrition Advisor Section (TopaPro · VHealth · Genecel Max) -->
         <div id="dinh-duong" style="margin-top:34px;scroll-margin-top:76px">
           <div class="sec-kicker">Tư vấn gói dinh dưỡng thực tế · Không phải ăn cho ngon, mà ăn cho khỏe!</div>
@@ -1006,6 +1162,59 @@
         render();
       };
     });
+
+    document.querySelectorAll("[data-brain-slot]").forEach((btn) => {
+      btn.onclick = () => {
+        const key = btn.dataset.brainSlot;
+        const b = state.brain;
+        b.checks[key] = !b.checks[key];
+        const allDone = BRAIN_SLOTS.every((s) => b.checks[s.key]);
+        if (allDone && b.lastFullDate !== b.date) {
+          b.streak = (b.streak || 0) + 1;
+          b.lastFullDate = b.date;
+          showToast(`🔥 Tuyệt vời! Đã hoàn thành đủ 3/3 thời điểm vàng (Chuỗi ${b.streak} ngày)!`);
+        } else if (b.checks[key]) {
+          showToast("✅ Đã ghi nhận lần cài đặt não bộ này!");
+        }
+        saveBrainState(b);
+        render();
+      };
+    });
+
+    document.querySelectorAll("[data-brain-action]").forEach((btn) => {
+      btn.onclick = () => {
+        const act = btn.dataset.brainAction;
+        if (act === "toggle-edit") {
+          state.editingMantra = !state.editingMantra;
+          render();
+        } else if (act === "reset-default") {
+          state.brain.mantra = DEFAULT_MANTRA;
+          state.editingMantra = false;
+          saveBrainState(state.brain);
+          render();
+          showToast("↩️ Đã khôi phục khẩu lệnh chuẩn của Anh Khoa!");
+        } else if (act === "speak") {
+          speakMantra(state.brain.mantra);
+        } else if (act === "download-ics") {
+          downloadMindsetIcs(state.brain.mantra);
+        }
+      };
+    });
+
+    const mantraForm = document.getElementById("brain-mantra-form");
+    if (mantraForm) {
+      mantraForm.onsubmit = (e) => {
+        e.preventDefault();
+        const val = String(new FormData(mantraForm).get("mantra") || "").trim();
+        if (val) {
+          state.brain.mantra = val;
+          state.editingMantra = false;
+          saveBrainState(state.brain);
+          render();
+          showToast("💾 Đã lưu khẩu lệnh cài đặt não bộ!");
+        }
+      };
+    }
 
     const bottomCopy = document.getElementById("btn-copy-lk-bottom");
     if (bottomCopy) bottomCopy.onclick = copyShareUrl;

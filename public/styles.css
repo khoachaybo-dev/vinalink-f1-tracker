@@ -1508,6 +1508,103 @@ body.f1-mode {
 .toast.error { background: #9f1239; }
 
 /* ============================================================================
+   Brain Mindset Installer (Cài Đặt Não Bộ — 3 Thời Điểm Vàng)
+   ============================================================================ */
+.mindset-card {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #115e59 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(15, 118, 110, 0.2);
+  border: 1px solid rgba(253, 224, 71, 0.35);
+}
+
+.mindset-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.mindset-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fde047;
+}
+
+.mindset-quote {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 4px solid #fde047;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #fff;
+}
+
+.mindset-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mindset-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mindset-slot-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.mindset-slot-btn.done {
+  background: rgba(253, 224, 71, 0.22);
+  border-color: #fde047;
+}
+
+.mindset-slot-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.mindset-slot-btn.done .mindset-slot-check {
+  background: #fde047;
+  border-color: #fde047;
+  color: #422006;
+}
+
+@media (max-width: 760px) {
+  .mindset-slots {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
    Main View Switcher & Retail Customers Module
    ============================================================================ */
 .main-nav-bar {

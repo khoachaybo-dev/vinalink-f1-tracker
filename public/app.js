@@ -739,6 +739,106 @@
     `;
   }
 
+  const DEFAULT_KHOA_MANTRA =
+    "Khoa sẽ lên chức Manager vào tháng 3/2027; có mức lương thụ động 20 triệu/tháng, được đi chơi thoải mái vẫn có tiền, có người yêu thương mình đi với mình.";
+  const MINDSET_SLOTS = [
+    { key: "morning", icon: "🌅", title: "Vừa thức dậy buổi sáng", time: "06:00" },
+    { key: "noon", icon: "☀️", title: "Sau khi ăn buổi trưa", time: "12:30" },
+    { key: "night", icon: "🌙", title: "Trước khi nhắm mắt đi ngủ", time: "22:00" },
+  ];
+
+  function getMindsetTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function loadMindset() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("vnl_brain_mindset_v1") || "{}");
+      const tk = getMindsetTodayKey();
+      return {
+        mantra: raw.mantra || DEFAULT_KHOA_MANTRA,
+        date: tk,
+        checks: raw.date === tk && raw.checks ? raw.checks : { morning: false, noon: false, night: false },
+        streak: Number(raw.streak) || 0,
+        lastFullDate: raw.lastFullDate || "",
+      };
+    } catch (_) {
+      return { mantra: DEFAULT_KHOA_MANTRA, date: getMindsetTodayKey(), checks: { morning: false, noon: false, night: false }, streak: 0, lastFullDate: "" };
+    }
+  }
+
+  function saveMindset(m) {
+    try { localStorage.setItem("vnl_brain_mindset_v1", JSON.stringify(m)); } catch (_) {}
+  }
+
+  function renderLeaderMindsetCard() {
+    const m = loadMindset();
+    const done = MINDSET_SLOTS.filter((s) => m.checks[s.key]).length;
+    return `
+      <section class="mindset-card">
+        <div class="mindset-head">
+          <span class="mindset-kicker">🧠 Cài Đặt Não Bộ — 3 Thời Điểm Vàng Hôm Nay (${done}/3)${m.streak > 0 ? ` · 🔥 Chuỗi ${m.streak} ngày` : ""}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-xs" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff" data-action="mindset-speak">🔊 Nghe đọc</button>
+            <button class="btn btn-xs btn-gold" data-action="mindset-ics">📅 Tải lịch nhắc 3 giờ (.ics)</button>
+          </div>
+        </div>
+        <blockquote class="mindset-quote">“${esc(m.mantra)}”</blockquote>
+        <div class="mindset-slots">
+          ${MINDSET_SLOTS.map((s) => {
+            const on = Boolean(m.checks[s.key]);
+            return `
+              <button type="button" class="mindset-slot-btn ${on ? "done" : ""}" data-action="mindset-toggle" data-slot="${s.key}">
+                <div>
+                  <div style="font-weight:800;font-size:13.5px">${s.icon} ${s.title}</div>
+                  <div style="font-size:11.5px;color:rgba(255,255,255,0.8)">${on ? "Đã đọc & cài đặt hôm nay ✓" : `Bấm tick sau khi đọc (${s.time})`}</div>
+                </div>
+                <span class="mindset-slot-check">${on ? "✓" : ""}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function downloadLeaderMindsetIcs(mantra) {
+    const safeDesc = String(mantra || DEFAULT_KHOA_MANTRA).replace(/\r?\n/g, " ").replace(/([,;\\])/g, "\\$1");
+    const today = getMindsetTodayKey().replace(/-/g, "");
+    const makeEvt = (uid, hhmm, summary) => [
+      "BEGIN:VEVENT",
+      `UID:${uid}@vinalink.khoachaybo.com`,
+      `DTSTART;TZID=Asia/Ho_Chi_Minh:${today}T${hhmm}00`,
+      `DTEND;TZID=Asia/Ho_Chi_Minh:${today}T${hhmm.slice(0, 2)}${String(parseInt(hhmm.slice(2), 10) + 5).padStart(2, "0")}00`,
+      "RRULE:FREQ=DAILY",
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${safeDesc}`,
+      "BEGIN:VALARM",
+      "TRIGGER:PT0M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${safeDesc}`,
+      "END:VALARM",
+      "END:VEVENT",
+    ].join("\r\n");
+
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Vinalink Team Khoa//Brain Mindset 3 Golden Times//VI",
+      makeEvt("mindset-morning", "0600", "🌅 Cài đặt não bộ (Sáng vừa thức dậy)"),
+      makeEvt("mindset-noon", "1230", "☀️ Cài đặt não bộ (Sau khi ăn trưa)"),
+      makeEvt("mindset-night", "2200", "🌙 Cài đặt não bộ (Trước khi nhắm mắt đi ngủ)"),
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Cai_Dat_Nao_Bo_3_Thoi_Diem_Vang.ics";
+    a.click();
+    showToast("📅 Đã tải lịch nhắc 3 thời điểm vàng (.ics)!", "success");
+  }
+
   // ============================================================================
   // Render: Leader Dashboard (Anh Khoa)
   // ============================================================================
@@ -815,6 +915,7 @@
       </header>
 
       <main class="container">
+        ${renderLeaderMindsetCard()}
         <!-- Main Section Switcher (F1 Team vs Retail Customers) -->
         <div class="main-nav-bar">
           <div class="main-tabs" role="tablist">
@@ -2406,6 +2507,37 @@
         }
         if (action === "open-set-password") {
           openSetPasswordModal();
+          return;
+        }
+        if (action === "mindset-toggle") {
+          const slot = el.dataset.slot;
+          const m = loadMindset();
+          m.checks[slot] = !m.checks[slot];
+          if (MINDSET_SLOTS.every((s) => m.checks[s.key]) && m.lastFullDate !== m.date) {
+            m.streak = (m.streak || 0) + 1;
+            m.lastFullDate = m.date;
+            showToast(`🔥 Tuyệt vời! Đã hoàn thành đủ 3/3 thời điểm vàng (Chuỗi ${m.streak} ngày)!`, "success");
+          } else if (m.checks[slot]) {
+            showToast("✅ Đã cài đặt não bộ khung giờ này!", "success");
+          }
+          saveMindset(m);
+          render();
+          return;
+        }
+        if (action === "mindset-speak") {
+          const m = loadMindset();
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(m.mantra);
+            u.lang = "vi-VN";
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+            showToast("🔊 Đang đọc khẩu lệnh...", "success");
+          }
+          return;
+        }
+        if (action === "mindset-ics") {
+          downloadLeaderMindsetIcs(loadMindset().mantra);
           return;
         }
       };
