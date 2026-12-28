@@ -695,9 +695,18 @@
                   <li><strong>Suy giảm hệ miễn dịch:</strong> Sản xuất ít tế bào miễn dịch & kháng thể → dễ cảm cúm, ốm vặt và lâu hồi phục.</li>
                   <li><strong>Rối loạn chuyển hóa & tăng cân:</strong> Giảm độ nhạy insulin → tăng nguy cơ kháng insulin, tiểu đường type 2 và béo phì.</li>
                   <li><strong>Tăng nguy cơ bệnh tim mạch:</strong> Nhịp sinh học đảo lộn khiến huyết áp & nhịp tim không được "nghỉ ngơi" đúng cách vào ban đêm.</li>
-                  <li><strong>💡 Gợi ý dinh dưỡng hỗ trợ:</strong> Bên cạnh ngủ sớm hơn, nên bổ sung bộ <strong>Đạm TopaPro + Bữa ăn VHealth (Socola/Trà xanh) + Genecel® Max</strong> để bù đạm tế bào, hạn chế thèm đồ ngọt và hỗ trợ đề kháng.</li>
+                  <li><strong>Ảnh hưởng tiêu hóa & gan:</strong> Làm gián đoạn quá trình phục hồi của gan và niêm mạc dạ dày, dễ gây trào ngược, đau dạ dày hoặc rối loạn tiêu hóa.</li>
                 </ul>
               </div>
+            </div>
+            <div class="sleep-box" style="margin-top:10px;background:var(--primary-soft);border-color:var(--primary-border)">
+              <strong style="color:var(--primary-dark)">🌿 Vài lưu ý nếu bạn thỉnh thoảng buộc phải thức khuya (kèm gợi ý dinh dưỡng)</strong>
+              <ul>
+                <li><strong>Ngủ bù hợp lý:</strong> Một giấc ngủ trưa ngắn từ <strong>20–30 phút</strong> vào hôm sau giúp cải thiện sự tỉnh táo mà không bị lờ đờ hay ảnh hưởng giấc ngủ tối hôm đó.</li>
+                <li><strong>Uống đủ nước:</strong> Thiếu ngủ dễ gây mệt mỏi và đau đầu — uống đủ nước lọc (hoặc nước <strong>Hydrogen Quantum / Green Quantum</strong>) tốt hơn việc lạm dụng cà phê vào cuối ngày.</li>
+                <li><strong>Cố định giờ thức dậy:</strong> Nếu chỉ thức khuya 1–2 buổi, cố gắng vẫn thức dậy gần với giờ bình thường để không làm lệch hẳn đồng hồ sinh học.</li>
+                <li><strong>Bổ sung dinh dưỡng hỗ trợ:</strong> Kết hợp <strong>Đạm TopaPro + Bữa ăn VHealth (Socola/Trà xanh) + Genecel® Max</strong> để bù đạm tế bào, đỡ thèm đồ ngọt và hỗ trợ đề kháng.</li>
+              </ul>
             </div>
           </div>
 
