@@ -551,29 +551,49 @@
           </div>
         </div>
 
-        <div style="margin-top:26px">
-          <div class="sec-kicker">Bộ câu hỏi giải đáp thắc mắc thường gặp (F1 dùng ngay khi đi chia sẻ)</div>
-          <h3 style="margin:0;font-size:19px;font-weight:800">💬 4 Câu Hỏi Mở Khóa Tư Duy Khi Trò Chuyện Với Bạn Bè</h3>
+        <div id="faq" style="margin-top:26px;scroll-margin-top:76px">
+          <div class="sec-kicker">Bộ FAQ giải đáp thắc mắc & Tâm thế văn minh (F1 dùng ngay khi đi chia sẻ)</div>
+          <h3 style="margin:0;font-size:19px;font-weight:800">💬 8 Câu Hỏi & Câu Trả Lời Mở Khóa Tư Duy Khi Trò Chuyện Với Bạn Bè</h3>
         </div>
 
         <div class="qa-grid">
           <div class="qa-card">
-            <div class="qa-q">1. "Đa cấp có đáng ngại không? Sao tin công ty Việt Nam?"</div>
+            <div class="qa-q">1. "Sản phẩm Vinalink có thực sự tốt không? So với sản phẩm Mỹ thì sao?"</div>
+            <p class="qa-a">Không cần tranh cãi lời qua tiếng lại: <strong>muốn biết tốt hay không, bạn cứ trực tiếp trải nghiệm rồi tự cảm nhận!</strong> Khi chia sẻ bán lẻ, hãy nói nhẹ nhàng: <em>"Chị cứ trải nghiệm liên tục <strong>7 ngày</strong> nha, rồi chị tự cảm nhận sản phẩm này so với sản phẩm Mỹ chị đang dùng. Đây không phải <strong>ăn cho ngon</strong>, mà là <strong>ăn cho khỏe</strong> — đặc biệt tính năng <strong>đào thải độc tố</strong> rất tốt luôn!"</em></p>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">2. "Tại sao nên giữ thái độ văn minh, tôn trọng đồng nghiệp HBL / Amway?"</div>
+            <p class="qa-a">Ở mình nhiều người hay mở miệng là thích tranh cãi hơn thua — nhưng đội ngũ của chúng ta chọn cách <strong>văn minh hơn, lịch sự hơn</strong>. <strong>HBL với Vinalink là đồng nghiệp cùng ngành</strong> chăm sóc sức khỏe, cần tôn trọng và giúp nhau cùng lan tỏa giá trị tốt đẹp. Ai thấy cơ chế nào hợp thế mạnh của mình thì <strong>cứ lựa rồi chọn</strong> trong sự vui vẻ!</p>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">3. "Tầm nhìn cốt lõi của Vinalink & bản chất thật sự của MLM là gì?"</div>
+            <p class="qa-a">Như tâm huyết của <strong>Chủ tịch Nguyễn Xuân Hoàng</strong>: đây là <strong>kinh doanh tri thức, thông tin và giá trị</strong>, với khát vọng giúp người Việt Nam thay đổi chất lượng cuộc sống từ gốc. Bản chất cao nhất của <strong>MLM chính là Giáo dục</strong> — nâng tầm tư duy, sức khỏe và năng lực lãnh đạo cho từng con người.</p>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">4. "Tâm thế bán lẻ thế nào để khách trân trọng giá trị sản phẩm?"</div>
+            <p class="qa-a"><strong>Đừng mang tư duy bán hàng kiểu cho tặng hay hạ giá!</strong> Thứ cho không người ta thường ít trân trọng và uống bữa đực bữa cái nên không thấy kết quả. <strong>Muốn người ta biết sản phẩm mình tốt thế nào, hãy bán đúng giá trị cao cấp của nó</strong> và chăm sóc sát để khách dùng đủ <strong>7 ngày liên tục</strong> tự cảm nhận sự thay đổi của cơ thể.</p>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">5. "Đa cấp có đáng ngại không? Sao tin công ty Việt Nam?"</div>
             <p class="qa-a">Không hiểu bản chất mới ngại đa cấp! Tiếp thị mạng lưới là <strong>bán thông tin & chia sẻ trải nghiệm thật</strong>, cắt khâu trung gian để trả thưởng trực tiếp cho nhà phân phối. Ở xã hội nào phải theo luật nước đó: Việt Nam đã lọc từ hàng trăm công ty nay chỉ còn <strong>~14 doanh nghiệp được cấp phép hợp pháp</strong> — Vinalink Group tồn tại bền vững từ năm 2006 với nhà máy, viện nghiên cứu và hóa đơn đỏ minh bạch.</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">2. "Bạn tôi đang làm HBL / Amway thì chia sẻ sao cho tinh tế?"</div>
-            <p class="qa-a">Không chê sản phẩm của họ! Chỉ đặt 1 câu hỏi chân thành: <em>"Khi anh chọn công ty đó, anh chọn <strong>xây dựng lối sống khỏe/bán lẻ</strong> hay chọn <strong>xây dựng hệ thống dòng tiền tự do</strong>?"</em> Nếu họ thích xây hệ thống ít áp lực hơn, không bị đồng cấp và tầng đáy có tiền ngay (2 Vàng = 4.9tr), hãy gửi họ xem bảng so sánh ở trên!</p>
+            <div class="qa-q">6. "Bạn tôi đang làm HBL / Amway thì đặt câu hỏi thế nào cho tinh tế?"</div>
+            <p class="qa-a">Tuyệt đối không chê sản phẩm của họ! Chỉ đặt 1 câu hỏi chân thành: <em>"Khi anh chọn công ty đó, anh chọn <strong>xây dựng lối sống khỏe/bán lẻ</strong> hay chọn <strong>xây dựng hệ thống dòng tiền tự do</strong>?"</em> Nếu họ muốn xây hệ thống ít áp lực hơn, không bị đồng cấp và tầng đáy có tiền ngay (2 Vàng = 4.9tr), hãy gửi họ xem bảng so sánh ở trên!</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">3. "Vào gói Vàng ~25 triệu có phải đóng tiền rủi ro không?"</div>
+            <div class="qa-q">7. "Vào gói Vàng ~25 triệu có phải đóng tiền rủi ro không?"</div>
             <p class="qa-a"><strong>Hoàn toàn KHÔNG!</strong> Bạn khởi đầu ID <strong>0 đồng</strong>, không cần bỏ 1 cục ngay. 25 triệu là <strong>bạn mua sản phẩm chăm sóc sức khỏe cho chính mình và gia đình</strong> (tích lũy cộng dồn 1–3 tháng): vừa có sức khỏe hoàn hảo, vừa sở hữu vĩnh viễn vị trí NPP Vàng hưởng trọn 7 khoản hoa hồng!</p>
           </div>
 
           <div class="qa-card">
-            <div class="qa-q">4. "Tôi không giỏi bán hàng, chưa biết gì có làm được không?"</div>
+            <div class="qa-q">8. "Tôi không giỏi bán hàng, chưa biết gì có làm được không?"</div>
             <p class="qa-a">Càng không giỏi bán lẻ lại càng hợp <strong>kinh doanh hệ thống</strong>! Vì ở đây có sẵn <strong>quy trình sao chép + sự kiện đào tạo + đội nhóm hợp lực</strong> (đầu tháng phân công người hỗ trợ từng bạn) để biến người từ con số 0 từng bước trở thành Thủ lĩnh.</p>
           </div>
         </div>
