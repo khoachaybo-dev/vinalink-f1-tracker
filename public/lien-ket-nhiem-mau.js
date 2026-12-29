@@ -706,6 +706,63 @@
           </div>
         </div>
 
+        <!-- Video & Tài Liệu Cần Học Dự Án Này -->
+        <div id="viec-can-hoc" style="margin-top:34px;scroll-margin-top:76px">
+          <div class="sec-kicker">Tài liệu nền tảng bắt buộc cho mọi thành viên mới &amp; F1</div>
+          <h2 class="sec-title">🎓 Việc Cần Học Dự Án Này (Video Hệ Thống EMC)</h2>
+          <p class="sec-desc">
+            Trước khi đi chia sẻ hay tuyển F1, hãy dành thời gian học kỹ trọn bộ 3 trụ cột nền tảng dưới đây (video hệ thống <strong>EMC · SUNHA SYSTEM</strong>, giáo trình <strong>The Secret — Cài đặt lại não bộ</strong> và <strong>Case Study lên Manager</strong>).
+          </p>
+
+          <div class="learn-hub-grid">
+            <article class="learn-video-card">
+              <div class="yt-player-wrap" id="emc-yt-player" data-yt-id="T02R4puzUk4" title="Bấm để xem video Phòng họp cá nhân của EMC">
+                <img src="https://i.ytimg.com/vi/T02R4puzUk4/hqdefault.jpg" alt="Phòng họp cá nhân của EMC — SUNHA SYSTEM" loading="lazy" />
+                <span class="yt-badge-top">🔥 Video học trọng tâm · SUNHA SYSTEM</span>
+                <button type="button" class="yt-play-btn" aria-label="Phát video YouTube">▶</button>
+              </div>
+              <div class="learn-video-body">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em">Bài học #1 · Video Đào Tạo Hệ Thống EMC</div>
+                  <h3 style="margin:3px 0 4px;font-size:17px;font-weight:800;color:var(--text)">Phòng họp cá nhân của EMC (SUNHA SYSTEM)</h3>
+                  <p style="margin:0;font-size:13.5px;color:var(--text-sec)">
+                    Xem trọn vẹn video để nắm chắc tư duy xây hệ thống, cách vận hành dự án Liên Kết Nhiệm Màu và ghi lại <strong>3 ý tâm đắc nhất</strong> gửi anh Khoa trước buổi hẹn tiếp theo.
+                  </p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+                  <a class="lk-btn lk-btn-primary" href="https://www.youtube.com/watch?v=T02R4puzUk4" target="_blank" rel="noopener noreferrer">▶️ Mở trên YouTube</a>
+                  <button type="button" class="lk-btn lk-btn-soft" data-copy-combo="emcVideo">🔗 Copy link học gửi F1</button>
+                </div>
+              </div>
+            </article>
+
+            <div class="learn-side-stack">
+              <div class="learn-pillar-card" style="border-color:var(--gold-border);background:#fffef5">
+                <div style="font-size:12px;font-weight:800;color:var(--gold)">BÀI HỌC #2 · TIỀM THỨC &amp; TƯ DUY</div>
+                <strong style="font-size:15px">🧠 The Secret — Cài Đặt Lại Não Bộ &amp; 3 Thời Điểm Vàng</strong>
+                <p style="margin:0;font-size:13px;color:var(--text-sec)">Nắm 6 quy luật tiềm thức, thử Mini-Game bộ lọc RAS (6 chữ F) và cài lịch nhắc khẩu lệnh sáng – trưa – tối về điện thoại.</p>
+                <div style="margin-top:4px"><a class="lk-btn lk-btn-soft" href="cai-dat-nao-bo">Mở trang Cài đặt não bộ →</a></div>
+              </div>
+
+              <div class="learn-pillar-card">
+                <div style="font-size:12px;font-weight:800;color:var(--primary)">BÀI HỌC #3 · CHÍNH SÁCH &amp; CON SỐ THỰC TẾ</div>
+                <strong style="font-size:15px">🏆 Case Study Lên Chức Manager &amp; 22 Sản Phẩm Thật</strong>
+                <p style="margin:0;font-size:13px;color:var(--text-sec)">Xem chi tiết điểm CV từng sản phẩm Vinalink, sơ đồ F1–F4 thực tế và mô phỏng thu nhập khi đạt mốc Manager.</p>
+                <div style="margin-top:4px"><a class="lk-btn lk-btn-soft" href="manager">Mở Case Study Manager →</a></div>
+              </div>
+
+              <div class="learn-pillar-card" style="background:var(--primary-soft);border-color:var(--primary-border)">
+                <strong style="font-size:13.5px;color:var(--primary-dark)">✅ Quy trình học để ra kết quả ngay:</strong>
+                <div style="font-size:12.5px;color:var(--text-sec)">
+                  1. Xem hết video <em>Phòng họp cá nhân của EMC</em>.<br />
+                  2. Ghi 3 ý đắt giá nhất gửi cho anh Khoa.<br />
+                  3. Vào link To-Do riêng của bạn để <strong>tick hoàn thành</strong> &amp; bắt đầu mời người đến ngồi nghe!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- F1 Ideal Portrait & 8-Criteria Recruitment Filter -->
         <div id="chan-dung-f1" style="margin-top:34px;scroll-margin-top:76px">
           <div class="sec-kicker">Chiến lược lọc & tuyển đúng người · Đỡ mất thời gian cho cả hai bên!</div>
@@ -1261,6 +1318,13 @@
             "8️⃣ Dám bước ra khỏi vùng an toàn để thay đổi bản thân\n\n" +
             "👉 Tìm hiểu chi tiết dự án Liên Kết Nhiệm Màu & tự chấm điểm độ khớp tại đây:\n" +
             "https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#chan-dung-f1",
+          emcVideo:
+            "🎓 VIDEO CẦN HỌC DỰ ÁN LIÊN KẾT NHIỆM MÀU (EMC · SUNHA SYSTEM):\n" +
+            "📺 Phòng họp cá nhân của EMC:\n" +
+            "https://www.youtube.com/watch?v=T02R4puzUk4\n\n" +
+            "👉 Xem trọn vẹn video, ghi lại 3 ý tâm đắc nhất rồi gửi lại cho anh Khoa nhé!\n" +
+            "📚 Xem thêm toàn bộ lộ trình học dự án tại:\n" +
+            "https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#viec-can-hoc",
         };
         const text = templates[key] || "";
         try {
@@ -1273,9 +1337,17 @@
           document.execCommand("copy");
           ta.remove();
         }
-        showToast("💬 Đã copy mẫu tin tư vấn gói dinh dưỡng gửi Zalo!");
+        showToast(key === "emcVideo" ? "🎓 Đã copy link video học dự án gửi F1!" : "💬 Đã copy mẫu tin gửi Zalo!");
       };
     });
+
+    const ytWrap = document.getElementById("emc-yt-player");
+    if (ytWrap) {
+      ytWrap.onclick = () => {
+        const ytId = ytWrap.dataset.ytId || "T02R4puzUk4";
+        ytWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="Phòng họp cá nhân của EMC" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      };
+    }
   }
 
   const topCopy = document.getElementById("btn-copy-lk-link");
