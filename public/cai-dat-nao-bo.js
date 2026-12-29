@@ -109,6 +109,30 @@
   const RAS_RAW_TEXT =
     "FINISHED FILES ARE THE RESULT OF YEARS OF SCIENTIFIC STUDY COMBINED WITH THE EXPERIENCE OF YEARS.";
 
+  const FLASH_SCENES = [
+    {
+      id: "manager",
+      emoji: "🏆",
+      shortTitle: "Manager T03/2027",
+      headline: "MANAGER THÁNG 03/2027 — ĐÃ HOÀN THÀNH!",
+      sub: "Hình dung trong tích tắc: Bước lên sân khấu nhận danh hiệu Manager, nụ cười rạng rỡ & cả đội ngũ vỗ tay chúc mừng!",
+    },
+    {
+      id: "income",
+      emoji: "💰",
+      shortTitle: "+20 Triệu Thụ Động",
+      headline: "TING TING: +20.000.000đ THU NHẬP THỤ ĐỘNG!",
+      sub: "Hình dung trong tích tắc: Tin nhắn ngân hàng báo +20 triệu/tháng đều đặn từ hệ thống Vinalink tự vận hành!",
+    },
+    {
+      id: "freedom",
+      emoji: "✈️",
+      shortTitle: "Đi Chơi & Yêu Thương",
+      headline: "TỰ DO ĐI CHƠI — CÓ NGƯỜI YÊU THƯƠNG BÊN CẠNH!",
+      sub: "Hình dung trong tích tắc: Chuyến du lịch bình an, vui vẻ, thoải mái thời gian cùng người yêu thương mà dòng tiền vẫn chảy về!",
+    },
+  ];
+
   function dateKey(d = new Date()) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
@@ -172,6 +196,9 @@
     editing: false,
     ritualStep: 0,
     rasGuess: null, // null | number
+    flashSceneId: "manager",
+    flashActive: false,
+    flashCountToday: 0,
   };
 
   function showToast(msg) {
@@ -333,6 +360,7 @@
               ${state.ritualStep > 0 ? "🔄 Đang thực hành 3 lần..." : "▶️ Bắt đầu nghi thức đọc 3 lần"}
             </button>
             <button type="button" class="nb-btn nb-btn-glass" data-act="speak">🔊 Nghe đọc to</button>
+            <button type="button" class="nb-btn nb-btn-glass" data-act="fire-flash">⚡ Flash 2 giây</button>
           </div>
           <button type="button" class="nb-btn nb-btn-glass" data-act="toggle-edit">✏️ Sửa khẩu lệnh</button>
         </div>
@@ -702,6 +730,71 @@
           </div>
         </div>
       </section>
+
+      <!-- 6. Kỹ Thuật #3: Ghi Đè Bằng Hình Ảnh 2 Giây (FLASH) -->
+      <section class="nb-card" id="sec-flash-2s">
+        <span class="nb-sec-kicker gold">Phần 6 · Kỹ Thuật Đột Phá Tốc Độ Tia Chớp</span>
+        <h2 class="nb-card-title">⚡ 3. Ghi Đè Bằng Hình Ảnh 2 Giây (FLASH)</h2>
+        <p class="nb-card-sub">Bí quyết “vượt rào cản Ý thức 5%” để nạp trực tiếp hình ảnh mục tiêu xuống <strong>Tiềm thức 95%</strong> mà không bị lý trí nghi ngờ hay bác bỏ:</p>
+
+        <div class="flash-headline">
+          ⚡ “1 HÌNH ẢNH ĐI KÈM VỚI CẢM XÚC CAO ĐỘ SẼ TẠO RA XUNG ĐIỆN MẠNH HƠN HÀNG NGÀN LỜI NÓI!”
+        </div>
+
+        <div class="flash-why-grid">
+          <div class="flash-why-box">
+            <strong>🛡️ 1. Tránh sự phản đối của Ý thức</strong>
+            Khi bạn suy nghĩ quá lâu về mục tiêu lớn, Ý thức (5%) lập tức nhảy ra nghi ngờ: <em>“Liệu có làm được không? Khó lắm!”</em>. Chớp hình ảnh thật nhanh giúp đi vòng qua “người gác cổng hoài nghi” này.
+          </div>
+          <div class="flash-why-box">
+            <strong>⚡ 2. Tốc độ tia chớp (Đúng 2 giây!)</strong>
+            <strong>2 giây là quá nhanh</strong> để Ý thức không kịp hiểu chuyện gì đang xảy ra — <strong>không kịp phản biện, đánh giá hay phân biệt thật/giả</strong>. Nhờ đó hình ảnh + cảm xúc cao độ xuyên thẳng vào Tiềm thức để ghi đè lập trình cũ!
+          </div>
+        </div>
+
+        <div class="flash-trainer">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:#fde047;text-transform:uppercase;letter-spacing:0.04em">⚡ Phòng Tập Bắn Flash 2 Giây Ngay Tại Đây</div>
+              <div style="font-size:15.5px;font-weight:800;margin-top:2px">Chọn 1 hình ảnh mục tiêu → Mỉm cười hít sâu → Bấm bắn tia chớp đúng 2.0 giây!</div>
+            </div>
+            <span class="nb-streak-pill mono">⚡ Hôm nay: ${state.flashCountToday} lần Flash</span>
+          </div>
+
+          <div class="flash-scene-grid">
+            ${FLASH_SCENES.map(
+              (sc) => `
+                <button type="button" class="flash-scene-btn ${state.flashSceneId === sc.id ? "active" : ""}" data-flash-scene="${sc.id}">
+                  <div style="font-size:22px;margin-bottom:4px">${sc.emoji}</div>
+                  <div style="font-weight:800;font-size:13.5px;color:#fde047">${sc.shortTitle}</div>
+                  <div style="font-size:11.5px;opacity:0.86;margin-top:3px;line-height:1.4">${sc.headline}</div>
+                </button>
+              `
+            ).join("")}
+          </div>
+
+          <button type="button" class="nb-btn nb-btn-gold" style="width:100%;padding:12px;font-size:14.5px" data-act="fire-flash">
+            ⚡ Bắn Flash Hình Ảnh Đúng 2 Giây (Ghi Đè Tiềm Thức Ngay!)
+          </button>
+        </div>
+      </section>
+
+      ${
+        state.flashActive
+          ? (() => {
+              const sc = FLASH_SCENES.find((x) => x.id === state.flashSceneId) || FLASH_SCENES[0];
+              return `
+                <div class="flash-overlay" id="nb-flash-overlay" role="dialog" aria-modal="true" aria-label="Flash 2 giây ghi đè tiềm thức">
+                  <div class="flash-overlay-emoji">${sc.emoji}</div>
+                  <div class="flash-overlay-title">${sc.headline}</div>
+                  <div class="flash-overlay-sub">${sc.sub}</div>
+                  <div class="flash-bar-track"><div class="flash-bar-fill"></div></div>
+                  <div style="margin-top:10px;font-size:12.5px;font-weight:800;color:#fde047;letter-spacing:0.06em">⚡ FLASH 2.0 GIÂY — CẢM NHẬN BẰNG TRÁI TIM!</div>
+                </div>
+              `;
+            })()
+          : ""
+      }
     `;
 
     bindEvents();
@@ -761,6 +854,13 @@
       };
     });
 
+    document.querySelectorAll("[data-flash-scene]").forEach((btn) => {
+      btn.onclick = () => {
+        state.flashSceneId = btn.dataset.flashScene;
+        render();
+      };
+    });
+
     document.querySelectorAll("[data-act]").forEach((btn) => {
       btn.onclick = () => {
         const a = btn.dataset.act;
@@ -799,6 +899,16 @@
           render();
         } else if (a === "download-ics") {
           downloadIcs();
+        } else if (a === "fire-flash") {
+          state.flashActive = true;
+          state.flashCountToday += 1;
+          render();
+          clearTimeout(bindEvents._flashTimer);
+          bindEvents._flashTimer = setTimeout(() => {
+            state.flashActive = false;
+            render();
+            showToast("⚡ Đã bắn xong Flash 2 giây thẳng xuống Tiềm thức (Ý thức không kịp phản biện)!");
+          }, 2000);
         }
       };
     });
