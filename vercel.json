@@ -4,7 +4,8 @@
   "rewrites": [
     { "source": "/manager", "destination": "/manager.html" },
     { "source": "/lien-ket-nhiem-mau", "destination": "/lien-ket-nhiem-mau.html" },
-    { "source": "/cai-dat-nao-bo", "destination": "/cai-dat-nao-bo.html" }
+    { "source": "/cai-dat-nao-bo", "destination": "/cai-dat-nao-bo.html" },
+    { "source": "/muc-tieu-2027", "destination": "/muc-tieu-2027.html" }
   ],
   "headers": [
     {
