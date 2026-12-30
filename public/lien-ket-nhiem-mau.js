@@ -1056,6 +1056,31 @@
             </div>
           </div>
 
+          <div class="qa-card wide" style="border:1.5px solid var(--gold-border);background:linear-gradient(135deg,#fffef5 0%,#f0fdf4 100%)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div class="qa-q" style="margin:0">🔥 0B. Khi dân HBL hay Amway mời ngược mình tham gia dự án của họ thay vì Vinalink thì trả lời thế nào?</div>
+              <button type="button" class="lk-btn lk-btn-gold" data-copy-combo="hblInvite">💬 Copy mẫu tin phản hồi chuẩn Anh Khoa</button>
+            </div>
+            <p class="qa-a"><strong>Chiến thuật "Giữ tâm thế người làm lớn — không tranh cãi, mở sẵn cửa chờ ngày họ mệt mỏi":</strong> Không chê sản phẩm đối thủ, chỉ nói rõ sự khác biệt về <strong>cơ chế</strong> và <strong>giá trị sống</strong>:</p>
+            <blockquote style="margin:10px 0 12px;padding:13px 16px;border-radius:12px;background:#fff;border-left:4px solid var(--primary);font-size:14px;font-weight:700;color:var(--text);line-height:1.6">
+              “Anh thấy cơ chế <strong>đồng cấp, vượt cấp, chạy doanh số hàng tháng để chốt %</strong>, dù danh hiệu cao đến đâu cũng thế, là loại cơ chế <strong>không phù hợp với giá trị sống của anh</strong>. Tuy nhiên nếu <em>[Tên]</em> thấy hài lòng với cơ chế đó thì em cứ làm. Và anh tin em làm rất tốt. Tuy nhiên <strong>khi nào em cảm thấy mệt mỏi, thì quay lại trao đổi cùng anh. Anh sẵn sàng chia sẻ bí quyết làm online 100%, vẫn có dòng tiền bền vững, nhẹ nhàng bình an.</strong>”
+            </blockquote>
+            <div class="combo-strip">
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">1. Đánh trúng điểm đau cơ chế</strong>
+                <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-sec)">Gọi đúng tên 3 áp lực lớn nhất của Hệ Mặt Trời (<em>đồng cấp · vượt cấp · chạy doanh số chốt % mỗi tháng</em>) nhưng nói dưới góc độ <em>"không hợp giá trị sống của mình"</em> → đối phương không thể phản bác.</p>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">2. Tôn trọng &amp; chúc phúc văn minh</strong>
+                <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-sec)"><em>"Nếu em thấy hài lòng thì cứ làm, anh tin em làm rất tốt"</em> → giữ trọn thiện cảm, không tranh cãi hơn thua, tạo hình ảnh thủ lĩnh điềm đạm.</p>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">3. Gieo hạt chờ ngày họ quay lại</strong>
+                <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-sec)">Câu chốt <em>"khi nào mệt mỏi cứ quay lại anh chia sẻ bí quyết làm online 100%, dòng tiền bền vững nhẹ nhàng bình an"</em> tự động ghim vào tiềm thức (RAS) của họ!</p>
+              </div>
+            </div>
+          </div>
+
           <div class="qa-card wide">
             <div class="qa-q">1. "Thức khuya ảnh hưởng thế nào tới sức khỏe? Người hay thức khuya cần bổ sung dinh dưỡng gì?"</div>
             <p class="qa-a">Thức khuya (thường đi kèm thiếu ngủ hoặc lệch nhịp sinh học) tác động trực tiếp lên gần như toàn bộ cơ thể — từ não bộ, làn da đến hệ miễn dịch và chuyển hóa:</p>
@@ -1325,6 +1350,8 @@
             "👉 Xem trọn vẹn video, ghi lại 3 ý tâm đắc nhất rồi gửi lại cho anh Khoa nhé!\n" +
             "📚 Xem thêm toàn bộ lộ trình học dự án tại:\n" +
             "https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#viec-can-hoc",
+          hblInvite:
+            "Anh thấy cơ chế đồng cấp, vượt cấp, chạy doanh số hàng tháng để chốt %, dù danh hiệu cao đến đâu cũng thế, là loại cơ chế không phù hợp với giá trị sống của anh. Tuy nhiên nếu [Tên] thấy hài lòng với cơ chế đó thì em cứ làm. Và anh tin em làm rất tốt. Tuy nhiên khi nào em cảm thấy mệt mỏi, thì quay lại trao đổi cùng anh. Anh sẵn sàng chia sẻ bí quyết làm online 100%, vẫn có dòng tiền bền vững, nhẹ nhàng bình an.",
         };
         const text = templates[key] || "";
         try {
