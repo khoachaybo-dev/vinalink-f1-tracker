@@ -560,9 +560,47 @@
       .join("\n");
   }
 
+  const PERSONALITY_OPTIONS = [
+    { key: "", label: "— Chưa phân loại nhóm tính cách —", hint: "Chọn nhóm DISC hoặc ghi rõ tính cách để AI & Leader chọn đúng cách giao tiếp và giao việc." },
+    { key: "D", label: "🔴 Nhóm D — Quyết đoán · Thích mục tiêu & kết quả nhanh", hint: "Cách dẫn dắt: Nói thẳng trọng tâm, giao mục tiêu con số rõ ràng (mốc CV/thu nhập), trao quyền tự chủ, tránh nói dài dòng." },
+    { key: "I", label: "🟡 Nhóm I — Cởi mở · Truyền cảm hứng · Thích kết nối", hint: "Cách dẫn dắt: Khen ngợi công khai, tạo không khí vui vẻ, tận dụng thế mạnh quay video/livestream/kết nối người mới, nhắc lịch sát sao." },
+    { key: "S", label: "🟢 Nhóm S — Kiên định · Tận tâm · Giỏi chăm sóc bền bỉ", hint: "Cách dẫn dắt: Đồng hành gần gũi, lộ trình từng bước chắc chắn không gây áp lực sốc, phát huy thế mạnh chăm sóc khách hàng & đọc sách đều." },
+    { key: "C", label: "🔵 Nhóm C — Tỉ mỉ · Logic · Thích số liệu & quy trình rõ", hint: "Cách dẫn dắt: Cung cấp tài liệu/chính sách KHTT rõ ràng, bảng tính CV minh bạch, quy trình từng bước cụ thể và cho thời gian nghiên cứu kỹ." },
+  ];
+
+  const FREE_TIME_SLOTS = [
+    { key: "sang_som", label: "🌅 Sáng sớm (5h–7h)" },
+    { key: "sang_t26", label: "☀️ Sáng T2–T6 (8h–11h)" },
+    { key: "trua_t26", label: "🌤️ Trưa T2–T6 (11h30–13h30)" },
+    { key: "chieu_t26", label: "🌇 Chiều T2–T6 (14h–17h30)" },
+    { key: "toi_t26", label: "🌙 Tối T2–T6 (19h30–22h)" },
+    { key: "cuoi_tuan_sang", label: "📅 Sáng T7–CN" },
+    { key: "cuoi_tuan_toi", label: "✨ Tối T7–CN" },
+  ];
+
+  function getPersonalityMeta(key) {
+    return PERSONALITY_OPTIONS.find((p) => p.key === (key || "")) || PERSONALITY_OPTIONS[0];
+  }
+
+  function normalizeSlots(raw) {
+    if (Array.isArray(raw)) return raw.filter(Boolean);
+    if (typeof raw === "string" && raw.trim()) {
+      return raw.replace(/^\{|\}$/g, "").split(",").map((s) => s.trim().replace(/^"|"$/g, "")).filter(Boolean);
+    }
+    return [];
+  }
+
+  function formatFreeSlots(raw) {
+    const arr = normalizeSlots(raw);
+    if (!arr.length) return "Chưa cập nhật khung giờ rảnh";
+    return arr.map((k) => FREE_TIME_SLOTS.find((s) => s.key === k)?.label || k).join(", ");
+  }
+
   function buildAiStrategyPrompt(member) {
     const st = getMemberStats(member.id);
     const ts = getTierStatus(member.current_cv);
+    const pMeta = getPersonalityMeta(member.personality_type);
+    const freeSlotsText = formatFreeSlots(member.free_time_slots);
     const taskSummary = st.tasks
       .map((t) => `- [${TIMEFRAMES.find((x) => x.key === t.timeframe)?.label || t.timeframe}] ${t.title}${t.is_done ? " (Đã xong)" : ""}`)
       .join("\n");
@@ -571,11 +609,15 @@
       : "Chưa có";
 
     return [
-      `Tôi đang là Leader (Anh Khoa) dẫn dắt bạn F1 tên ${member.name} trong dự án Vinalink Group.`,
-      `Hãy giúp tôi lập chiến thuật thực tế, rõ từng bước theo ngày/tuần để giúp ${member.name} tăng tốc tích lũy điểm CV lên gói cao hơn.`,
+      `Tôi đang là Leader (Anh Khoa) dẫn dắt bạn F1 tên ${member.name} trong dự án Vinalink Group (mục tiêu Manager T03/2027 · Senior Manager T08/2027).`,
+      `Hãy đóng vai chuyên gia huấn luyện kinh doanh hệ thống & DISC, giúp tôi lập chiến lược kinh doanh CÁ NHÂN HÓA và lịch họp online / đào tạo 1-1 bám sát tính cách & thời gian rảnh của ${member.name}.`,
       ``,
-      `THÔNG TIN HIỆN TẠI CỦA ${member.name.toUpperCase()}:`,
+      `HỒ SƠ & HIỆN TRẠNG CỦA ${member.name.toUpperCase()}:`,
       `- Thế mạnh / Trọng tâm hiện tại: ${member.role_focus || "Đang xây dựng"}`,
+      `- Nhóm tính cách (DISC): ${member.personality_type ? pMeta.label : "Chưa phân loại"}`,
+      `- Chi tiết tính cách / Điểm mạnh / Động lực: ${member.personality_notes || "Chưa ghi chú"}`,
+      `- Khung giờ rảnh có thể họp online / đào tạo: ${freeSlotsText}`,
+      member.free_time_notes ? `- Ghi chú lịch rảnh cụ thể: ${member.free_time_notes}` : "",
       `- Điểm CV hiện có: ${formatCv(ts.cur)} (${ts.rankLabel})`,
       `- Cần thêm để lên Gói Đồng (${formatCv(ts.tiers[0].target)}): ${formatCv(ts.tiers[0].remaining)}`,
       `- Cần thêm để lên Gói Bạc (${formatCv(ts.tiers[1].target)}): ${formatCv(ts.tiers[1].remaining)}`,
@@ -586,13 +628,53 @@
       `CÁC ĐẦU VIỆC HIỆN TẠI:`,
       taskSummary || "- Chưa có đầu việc",
       ``,
-      `YÊU CẦU CHIẾN THUẬT:`,
-      `1. Gợi ý mục tiêu gói gần nhất khả thi trong 14–30 ngày tới cho ${member.name}.`,
-      `2. Chia nhỏ thành hành động cụ thể theo Hôm nay / Tuần này / Tuần sau bám đúng thế mạnh (${member.role_focus}).`,
-      `3. Kịch bản mở lời / tạo đơn hàng đầu tiên tự nhiên, không gây phản cảm.`,
+      `YÊU CẦU CHIẾN LƯỢC & LỊCH ĐÀO TẠO:`,
+      `1. Phân tích cách giao tiếp, khích lệ và điều CẦN TRÁNH phù hợp đúng tính cách của ${member.name}.`,
+      `2. Gợi ý mục tiêu gói gần nhất khả thi trong 14–30 ngày tới và chiến lược bán hàng / tuyển F1 khớp đúng tính cách & thế mạnh (${member.role_focus}).`,
+      `3. Thiết kế lịch họp online 1-1 & đào tạo ngắn gọn (15–30 phút/buổi) ĐÚNG KHUNG GIỜ RẢNH của ${member.name} với agenda bám sát mục tiêu CV.`,
+      `4. Chia nhỏ việc làm cụ thể cho Hôm nay / Tuần này / Tuần sau + kịch bản mời người đến ngồi nghe tự nhiên.`,
     ]
       .filter(Boolean)
       .join("\n");
+  }
+
+  function buildMeetingInviteMsg(member) {
+    const freeSlotsText = formatFreeSlots(member.free_time_slots);
+    const ts = getTierStatus(member.current_cv);
+    const nextTier = ts.tiers.find((t) => !t.achieved);
+    const goalLine = nextTier
+      ? `bám sát mục tiêu lên ${nextTier.name} (còn ${formatCv(nextTier.remaining)})`
+      : "giữ nhịp tăng tốc cùng đội nhóm 2027";
+    return [
+      `Chào ${member.name} 👋`,
+      `Anh Khoa xem lịch rảnh của em thấy thuận tiện vào khung: ${freeSlotsText}${member.free_time_notes ? ` (${member.free_time_notes})` : ""}.`,
+      `Mình hẹn nhau 1 buổi Zoom ngắn 20–30 phút để cùng gỡ vướng và lên lộ trình ${goalLine} nhé!`,
+      `Em chốt giúp anh khung giờ tiện nhất trong tuần này để anh gửi link phòng họp nha 🙌`,
+    ].join("\n");
+  }
+
+  function buildTeamMeetingAiPrompt() {
+    const lines = [
+      `Tôi là Leader (Anh Khoa — ID 370076) đang dẫn dắt đội ngũ ${state.members.length} F1 trong dự án Vinalink Group (mục tiêu Manager T03/2027 · Senior Manager T08/2027).`,
+      `Dưới đây là hồ sơ TÍNH CÁCH + THỜI GIAN RẢNH + ĐIỂM CV hiện tại của từng F1 trong đội:`,
+      ``,
+    ];
+    state.members.forEach((m, idx) => {
+      const ts = getTierStatus(m.current_cv);
+      const pMeta = getPersonalityMeta(m.personality_type);
+      lines.push(`${idx + 1}. ${m.name} (${formatCv(ts.cur)} · ${ts.rankLabel})`);
+      lines.push(`   - Trọng tâm: ${m.role_focus || "—"}`);
+      lines.push(`   - Tính cách: ${m.personality_type ? pMeta.label : "Chưa phân loại"}${m.personality_notes ? ` | ${m.personality_notes}` : ""}`);
+      lines.push(`   - Giờ rảnh: ${formatFreeSlots(m.free_time_slots)}${m.free_time_notes ? ` (${m.free_time_notes})` : ""}`);
+    });
+    lines.push(
+      ``,
+      `HÃY GIÚP TÔI:`,
+      `1. Chọn 1–2 khung giờ họp Zoom chung tối ưu nhất trong tuần để đông đủ đội F1 nhất.`,
+      `2. Phân nhóm đào tạo (hoặc lịch họp 1-1 bổ sung) cho các bạn lệch khung giờ hoặc khác nhóm tính cách.`,
+      `3. Thiết kế agenda buổi họp nhóm 45 phút bám sát mục tiêu lên gói Đồng/Bạc/Vàng & Manager 03/2027, giữ năng lượng cao cho cả nhóm D, I, S, C!`
+    );
+    return lines.join("\n");
   }
 
   // ============================================================================
@@ -903,6 +985,7 @@
             <a class="btn btn-soft btn-sm" href="cai-dat-nao-bo" target="_blank" title="Mở trang Cài đặt não bộ 3 thời điểm vàng">🧠 Não bộ</a>
             <a class="btn btn-soft btn-sm" href="lien-ket-nhiem-mau" target="_blank" title="Mở trang Dự án Liên Kết Nhiệm Màu (so sánh HBL/Amway vs Vinalink) gửi F1">✨ Liên Kết Nhiệm Màu</a>
             <a class="btn btn-gold btn-sm" href="manager" target="_blank" title="Mở trang Case Study Lộ trình Manager 05/2027 để gửi cho đội nhóm & khách">🏆 Lộ trình Manager</a>
+            <button class="btn btn-sm" data-action="open-meeting-planner" title="So khớp khung giờ rảnh & tính cách cả đội F1 để xếp lịch họp online">📅 Lịch họp F1</button>
             <button class="btn btn-sm" data-action="open-ledger">📊 Sổ công nợ F1</button>
             <button class="btn btn-sm" data-action="open-settings">⚙️ Mốc CV & Link</button>
             ${
@@ -1107,6 +1190,65 @@
           }
         </div>
       </section>
+
+      <!-- 1B. Personality & Free-Time Coach Card (for AI Strategy & Online Meeting) -->
+      ${(() => {
+        const pMeta = getPersonalityMeta(member.personality_type);
+        const slots = normalizeSlots(member.free_time_slots);
+        return `
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">🧬 Tính cách & Thời gian rảnh của ${esc(member.name)}</h3>
+                ${member.personality_type ? `<span class="tag tag-primary">${esc(pMeta.label.split("—")[0].trim())}</span>` : `<span class="tag">Chưa phân loại</span>`}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-gold btn-sm" data-action="copy-ai-prompt" data-member="${esc(member.id)}">✨ Prompt AI theo tính cách</button>
+                <button class="btn btn-soft btn-sm" data-action="copy-meeting-invite" data-member="${esc(member.id)}">📅 Copy mời họp 1-1</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="member-profile-coach-form" data-member="${esc(member.id)}">
+                <div class="profile-coach-grid">
+                  <div class="profile-coach-box">
+                    <div class="profile-coach-label">
+                      <span>🎭 Nhóm tính cách (DISC) &amp; Đặc điểm</span>
+                    </div>
+                    <select class="select" name="personality_type">
+                      ${PERSONALITY_OPTIONS.map(
+                        (opt) => `<option value="${esc(opt.key)}" ${(member.personality_type || "") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`
+                      ).join("")}
+                    </select>
+                    <textarea class="textarea" name="personality_notes" style="min-height:76px" placeholder="Ghi tính cách nổi bật, điểm mạnh, động lực và điều cần lưu ý khi dẫn dắt ${esc(member.name)}...">${esc(member.personality_notes || "")}</textarea>
+                    <div class="coach-hint-strip">💡 ${esc(pMeta.hint)}</div>
+                  </div>
+
+                  <div class="profile-coach-box">
+                    <div class="profile-coach-label">
+                      <span>🕒 Thời gian rảnh (họp Online / Đào tạo)</span>
+                      <span class="mono" style="font-size:11.5px;color:var(--primary)">${slots.length} khung chọn</span>
+                    </div>
+                    <div class="slot-pills-wrap">
+                      ${FREE_TIME_SLOTS.map(
+                        (sl) => `
+                          <label class="slot-pill-check">
+                            <input type="checkbox" name="free_time_slots" value="${esc(sl.key)}" ${slots.includes(sl.key) ? "checked" : ""} />
+                            <span>${esc(sl.label)}</span>
+                          </label>
+                        `
+                      ).join("")}
+                    </div>
+                    <textarea class="textarea" name="free_time_notes" style="min-height:66px" placeholder="Ghi chú cụ thể: ví dụ Rảnh tối T3, T5 sau 20h & sáng CN 8h–10h; bận giờ hành chính...">${esc(member.free_time_notes || "")}</textarea>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px">
+                  <button type="submit" class="btn btn-primary btn-sm">💾 Lưu Tính cách &amp; Thời gian rảnh</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        `;
+      })()}
 
       <!-- 2. To-Do List by Timeframe (Today / Tomorrow / Next Week / Later) -->
       <section class="card">
@@ -1518,6 +1660,53 @@
           </div>
         </section>
 
+        <!-- F1 Self-Update: Personality & Free Time for Coaching / Online Meetings -->
+        ${(() => {
+          const slots = normalizeSlots(member.free_time_slots);
+          return `
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">🧬 Tính cách &amp; Thời gian rảnh của bạn</h2>
+                  <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Điền giúp ${esc(state.settings.leader_name || "Anh Khoa")} &amp; AI lên chiến lược phù hợp nhất và xếp lịch họp Zoom đúng giờ rảnh của bạn!</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="f1-self-profile-form" data-member="${esc(member.id)}">
+                  <div class="profile-coach-grid">
+                    <div class="profile-coach-box">
+                      <div class="profile-coach-label">🎭 Tính cách &amp; phong cách làm việc của bạn</div>
+                      <select class="select" name="personality_type">
+                        ${PERSONALITY_OPTIONS.map(
+                          (opt) => `<option value="${esc(opt.key)}" ${(member.personality_type || "") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`
+                        ).join("")}
+                      </select>
+                      <textarea class="textarea" name="personality_notes" style="min-height:74px" placeholder="Ví dụ: Mình thích học qua video ngắn, ngại bán hàng trực diện, mạnh về chia sẻ trải nghiệm thật...">${esc(member.personality_notes || "")}</textarea>
+                    </div>
+                    <div class="profile-coach-box">
+                      <div class="profile-coach-label">🕒 Khung giờ bạn rảnh để họp online / đào tạo</div>
+                      <div class="slot-pills-wrap">
+                        ${FREE_TIME_SLOTS.map(
+                          (sl) => `
+                            <label class="slot-pill-check">
+                              <input type="checkbox" name="free_time_slots" value="${esc(sl.key)}" ${slots.includes(sl.key) ? "checked" : ""} />
+                              <span>${esc(sl.label)}</span>
+                            </label>
+                          `
+                        ).join("")}
+                      </div>
+                      <textarea class="textarea" name="free_time_notes" style="min-height:66px" placeholder="Ghi cụ thể ngày/giờ tiện nhất cho bạn (VD: Tối T3 & T5 từ 20h–21h30, sáng CN)...">${esc(member.free_time_notes || "")}</textarea>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;margin-top:12px">
+                    <button type="submit" class="btn btn-primary btn-sm">💾 Lưu gửi ${esc(state.settings.leader_name || "Anh Khoa")}</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          `;
+        })()}
+
         <!-- Support & Debt Transparency Card (if enabled by Khoa) -->
         ${
           member.show_support_to_f1
@@ -1612,6 +1801,85 @@
     window.onkeydown = null;
   }
 
+  function openMeetingPlannerModal() {
+    const slotStats = FREE_TIME_SLOTS.map((sl) => {
+      const avail = state.members.filter((m) => normalizeSlots(m.free_time_slots).includes(sl.key));
+      return { ...sl, avail };
+    }).sort((a, b) => b.avail.length - a.avail.length);
+
+    const maxAvail = Math.max(...slotStats.map((x) => x.avail.length), 0);
+
+    openModal(`
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">📅 Lịch Họp Online &amp; Đào Tạo Cả Đội F1</h3>
+          <div style="font-size:12px;color:var(--text-muted)">Tự động so khớp khung giờ rảnh &amp; nhóm tính cách của ${state.members.length} F1 để chọn giờ họp đông đủ nhất</div>
+        </div>
+        <button class="btn btn-ghost btn-icon" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:16px;max-height:72vh;overflow-y:auto">
+        <div>
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:8px">🔥 Xếp hạng khung giờ vàng họp nhóm Online</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${slotStats
+              .map((s) => {
+                const isBest = maxAvail > 0 && s.avail.length === maxAvail;
+                return `
+                  <div class="meeting-slot-row ${isBest ? "best" : ""}">
+                    <div>
+                      <div style="font-weight:800;font-size:13.5px">
+                        ${esc(s.label)}
+                        ${isBest ? `<span class="tag tag-success" style="margin-left:6px">⭐ Đông đủ nhất</span>` : ""}
+                      </div>
+                      <div class="meeting-names" style="margin-top:5px">
+                        ${
+                          s.avail.length
+                            ? s.avail.map((m) => `<span class="meeting-name-chip">${esc(m.name)}</span>`).join("")
+                            : `<span style="font-size:12px;color:var(--text-muted)">Chưa có F1 chọn khung giờ này</span>`
+                        }
+                      </div>
+                    </div>
+                    <span class="mono" style="font-weight:800;font-size:14px;color:${isBest ? "var(--primary-dark)" : "var(--text-secondary)"}">${s.avail.length}/${state.members.length} F1</span>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:8px">🧬 Tổng quan Tính cách × Thời gian rảnh từng F1</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${state.members
+              .map((m) => {
+                const pMeta = getPersonalityMeta(m.personality_type);
+                return `
+                  <div style="padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:#fff;font-size:12.5px">
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+                      <strong>${esc(m.name)}</strong>
+                      <span class="tag">${m.personality_type ? esc(pMeta.label.split("—")[0].trim()) : "Chưa phân loại DISC"}</span>
+                    </div>
+                    <div style="color:var(--text-secondary)"><strong>Tính cách:</strong> ${esc(m.personality_notes || "Chưa ghi chú")}</div>
+                    <div style="color:var(--primary-dark);margin-top:2px"><strong>Giờ rảnh:</strong> ${esc(formatFreeSlots(m.free_time_slots))}${m.free_time_notes ? ` · ${esc(m.free_time_notes)}` : ""}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn btn-gold btn-sm" id="btn-copy-team-meeting-prompt">🤖 Copy Prompt AI lập lịch họp &amp; giáo án cả đội</button>
+        <button type="button" class="btn" data-close-modal>Đóng</button>
+      </div>
+    `, true);
+
+    const aiBtn = document.getElementById("btn-copy-team-meeting-prompt");
+    if (aiBtn) {
+      aiBtn.onclick = () => copyText(buildTeamMeetingAiPrompt(), "🤖 Đã copy Prompt AI lập lịch họp & đào tạo cho cả đội F1!");
+    }
+  }
+
   function openMemberModal(existing = null) {
     const isEdit = Boolean(existing);
     const color = existing?.avatar_color || AVATAR_COLORS[state.members.length % AVATAR_COLORS.length];
@@ -1635,6 +1903,22 @@
             <div class="field full">
               <label>Trọng tâm công việc chính</label>
               <input class="input" name="role_focus" value="${esc(existing?.role_focus || "")}" placeholder="Ví dụ: Đọc sách, Quay review sản phẩm, Xây dựng Zalo..." />
+            </div>
+            <div class="field">
+              <label>Nhóm tính cách (DISC)</label>
+              <select class="select" name="personality_type">
+                ${PERSONALITY_OPTIONS.map(
+                  (opt) => `<option value="${esc(opt.key)}" ${(existing?.personality_type || "") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`
+                ).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Ghi chú thời gian rảnh (họp online)</label>
+              <input class="input" name="free_time_notes" value="${esc(existing?.free_time_notes || "")}" placeholder="VD: Tối T3, T5 sau 20h & sáng CN" />
+            </div>
+            <div class="field full">
+              <label>Chi tiết tính cách &amp; điểm mạnh</label>
+              <textarea class="textarea" name="personality_notes" style="min-height:64px" placeholder="Mô tả tính cách, điểm mạnh, động lực để AI/Leader dẫn dắt phù hợp...">${esc(existing?.personality_notes || "")}</textarea>
             </div>
             <div class="field full">
               <label>Lời nhắn động viên từ Anh Khoa (hiển thị trên đầu trang riêng của F1)</label>
@@ -1681,6 +1965,9 @@
           name,
           current_cv: Math.max(0, parseInt(fd.get("current_cv"), 10) || 0),
           role_focus: String(fd.get("role_focus") || "").trim(),
+          personality_type: String(fd.get("personality_type") || "").trim(),
+          personality_notes: String(fd.get("personality_notes") || "").trim(),
+          free_time_notes: String(fd.get("free_time_notes") || "").trim(),
           leader_message: String(fd.get("leader_message") || "").trim(),
           avatar_color: String(fd.get("avatar_color") || color),
           show_support_to_f1: fd.get("show_support_to_f1") === "true",
@@ -1698,6 +1985,10 @@
           workspace_id: WORKSPACE_ID,
           name,
           role_focus: String(fd.get("role_focus") || "").trim() || "Thành viên F1 Vinalink",
+          personality_type: String(fd.get("personality_type") || "").trim(),
+          personality_notes: String(fd.get("personality_notes") || "").trim(),
+          free_time_slots: [],
+          free_time_notes: String(fd.get("free_time_notes") || "").trim(),
           share_token: randomToken(baseSlug),
           avatar_color: String(fd.get("avatar_color") || color),
           current_cv: Math.max(0, parseInt(fd.get("current_cv"), 10) || 0),
@@ -2284,7 +2575,16 @@
         }
         if (action === "copy-ai-prompt") {
           const m = state.members.find((x) => x.id === el.dataset.member);
-          if (m) await copyText(buildAiStrategyPrompt(m), `✨ Đã copy Prompt hỏi AI chiến thuật cho ${m.name}!`);
+          if (m) await copyText(buildAiStrategyPrompt(m), `✨ Đã copy Prompt AI (kèm tính cách & giờ rảnh) cho ${m.name}!`);
+          return;
+        }
+        if (action === "copy-meeting-invite") {
+          const m = state.members.find((x) => x.id === el.dataset.member);
+          if (m) await copyText(buildMeetingInviteMsg(m), `📅 Đã copy tin mời họp 1-1 theo giờ rảnh của ${m.name}!`);
+          return;
+        }
+        if (action === "open-meeting-planner") {
+          openMeetingPlannerModal();
           return;
         }
         if (action === "bump-cv") {
@@ -2542,6 +2842,35 @@
           downloadLeaderMindsetIcs(loadMindset().mantra);
           return;
         }
+      };
+    });
+
+    // Save Personality & Free Time (Leader Dashboard OR F1 Personal Portal)
+    ["member-profile-coach-form", "f1-self-profile-form"].forEach((formId) => {
+      const pf = document.getElementById(formId);
+      if (!pf) return;
+      pf.onsubmit = async (e) => {
+        e.preventDefault();
+        const memberId = pf.dataset.member;
+        const m = state.members.find((x) => x.id === memberId);
+        if (!m) return;
+        const fd = new FormData(pf);
+        const slots = fd.getAll("free_time_slots").map(String).filter(Boolean);
+        const patch = {
+          personality_type: String(fd.get("personality_type") || "").trim(),
+          personality_notes: String(fd.get("personality_notes") || "").trim(),
+          free_time_slots: slots,
+          free_time_notes: String(fd.get("free_time_notes") || "").trim(),
+        };
+        Object.assign(m, patch);
+        render();
+        await persistUpdate("vnl_members", `id=eq.${encodeURIComponent(m.id)}`, patch);
+        showToast(
+          formId === "f1-self-profile-form"
+            ? "✅ Đã lưu Tính cách & Thời gian rảnh gửi anh Khoa!"
+            : `✅ Đã lưu Tính cách & Thời gian rảnh của ${m.name}!`,
+          "success"
+        );
       };
     });
 
