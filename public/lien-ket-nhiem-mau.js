@@ -1081,6 +1081,39 @@
             </div>
           </div>
 
+          <div class="qa-card wide" style="border:1.5px solid var(--primary-border);background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div class="qa-q" style="margin:0">🎯 0C. Khi gặp khách đang dùng thực phẩm chức năng &amp; rất yêu công ty đó (HBL / Amway) thì đặt câu hỏi thế nào?</div>
+              <button type="button" class="lk-btn lk-btn-primary" data-copy-combo="tpcnQuestions">💬 Copy bộ 8 câu hỏi gợi mở</button>
+            </div>
+            <p class="qa-a"><strong>Nguyên tắc vàng:</strong> Không bao giờ phủ nhận sản phẩm khách đang yêu thích! Hãy <strong>đồng thuận trước</strong> rồi dẫn dắt nhẹ nhàng qua <strong>bộ 8 câu hỏi gợi mở</strong> giúp khách tự nhận ra nhu cầu <em>"tạo thu nhập thêm để dùng sản phẩm miễn phí"</em>:</p>
+            <div class="combo-strip" style="margin-top:12px">
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">Bước 1 · Đồng thuận &amp; Khai thác hiện trạng</strong>
+                <ol style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text-sec);line-height:1.6">
+                  <li><em>“Em thấy sản phẩm HBL tốt không?”</em></li>
+                  <li><em>“Em có cách nào dùng sản phẩm HBL nhiều hơn không?”</em></li>
+                  <li><em>“Hiện tại anh/chị đang dùng những sản phẩm nào?”</em></li>
+                </ol>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">Bước 2 · Chạm chi phí &amp; Thói quen lâu dài</strong>
+                <ol start="4" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text-sec);line-height:1.6">
+                  <li><em>“Chi bao nhiêu tiền hằng tháng cho các sản phẩm trên?”</em></li>
+                  <li><em>“Trong tương lai anh/chị có dùng đều sản phẩm HBL / Amway không?”</em></li>
+                </ol>
+              </div>
+              <div class="sleep-box" style="background:#fff;border-color:var(--gold-border)">
+                <strong style="color:var(--gold)">Bước 3 · Mở cơ hội “Dùng sản phẩm miễn phí”</strong>
+                <ol start="6" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text);font-weight:600;line-height:1.6">
+                  <li><em>“Nếu như có 1 cơ hội tạo ra thu nhập thêm để anh/chị dùng sản phẩm miễn phí thì anh/chị thấy sao?”</em></li>
+                  <li><em>“Ở HBL / Amway đã giúp anh/chị làm được điều này chưa?”</em></li>
+                  <li><em>“Anh/chị có muốn điều này không?”</em></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
           <div class="qa-card wide">
             <div class="qa-q">1. "Thức khuya ảnh hưởng thế nào tới sức khỏe? Người hay thức khuya cần bổ sung dinh dưỡng gì?"</div>
             <p class="qa-a">Thức khuya (thường đi kèm thiếu ngủ hoặc lệch nhịp sinh học) tác động trực tiếp lên gần như toàn bộ cơ thể — từ não bộ, làn da đến hệ miễn dịch và chuyển hóa:</p>
@@ -1352,6 +1385,16 @@
             "https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#viec-can-hoc",
           hblInvite:
             "Anh thấy cơ chế đồng cấp, vượt cấp, chạy doanh số hàng tháng để chốt %, dù danh hiệu cao đến đâu cũng thế, là loại cơ chế không phù hợp với giá trị sống của anh. Tuy nhiên nếu [Tên] thấy hài lòng với cơ chế đó thì em cứ làm. Và anh tin em làm rất tốt. Tuy nhiên khi nào em cảm thấy mệt mỏi, thì quay lại trao đổi cùng anh. Anh sẵn sàng chia sẻ bí quyết làm online 100%, vẫn có dòng tiền bền vững, nhẹ nhàng bình an.",
+          tpcnQuestions:
+            "🎯 BỘ 8 CÂU HỎI GỢI MỞ KHÁCH ĐANG DÙNG TPCN & YÊU HBL / AMWAY:\n\n" +
+            "1. Em thấy sản phẩm HBL tốt không?\n" +
+            "2. Em có cách nào dùng sản phẩm HBL nhiều hơn không?\n" +
+            "3. Hiện tại anh/chị đang dùng sản phẩm nào?\n" +
+            "4. Chi bao nhiêu tiền hàng tháng cho các sản phẩm trên?\n" +
+            "5. Trong tương lai anh/chị có dùng đều sản phẩm HBL / Amway không?\n" +
+            "6. Nếu như có 1 cơ hội tạo ra 1 thu nhập thêm để anh/chị dùng sản phẩm miễn phí thì anh/chị thấy sao?\n" +
+            "7. Ở HBL / Amway có giúp anh/chị điều này chưa?\n" +
+            "8. Anh/chị có muốn điều này không?",
         };
         const text = templates[key] || "";
         try {
