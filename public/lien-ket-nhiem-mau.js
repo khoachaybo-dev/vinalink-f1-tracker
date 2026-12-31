@@ -1253,6 +1253,40 @@
             <p class="qa-a">Câu trả lời cốt lõi là <strong>Đạm (Protein)!</strong> <strong>Protein là thành phần không thể thiếu của mọi tế bào</strong> (sợi tóc cấu tạo chủ yếu từ keratin — một dạng protein), trong khi <strong>đa số chúng ta bị thiếu đạm</strong> trong bữa ăn hằng ngày. Giải pháp thực tế là bổ sung đều đặn <strong>Đạm TopaPro</strong> kết hợp <strong>VHealth (Socola / Trà xanh)</strong> giúp cơ thể đủ nguyên liệu nuôi tế bào và chân tóc chắc khỏe từ gốc.</p>
           </div>
 
+          <div class="qa-card wide" style="border:1.5px solid var(--primary-border);background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div class="qa-q" style="margin:0">🩺 2B. "Khách hàng (hoặc người nhà) bị tiêu chảy thì tư vấn dùng sản phẩm &amp; ăn uống thế nào?"</div>
+              <button type="button" class="lk-btn lk-btn-primary" data-copy-combo="diarrheaCare">💬 Copy mẫu tư vấn tiêu chảy</button>
+            </div>
+            <p class="qa-a">Kinh nghiệm thực chiến từ đội ngũ (chị Thảo Luy · Vinalink): Khi gặp khách bị tiêu chảy, tư vấn trọn bộ <strong>3 bước: Phối hợp sản phẩm đúng liều · Điều chỉnh ăn uống · Hỏi khai thác nguyên nhân gốc</strong>:</p>
+            <div class="combo-strip" style="margin-top:12px">
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">💊 1. Bộ sản phẩm hỗ trợ trong ngày</strong>
+                <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text-sec);line-height:1.6">
+                  <li><strong>Viên Đại Tràng (LacttoCol):</strong> Sản phẩm không thể thiếu trong nhà — dùng <strong>liều cao nhất theo hướng dẫn: 4 viên/ngày</strong> để ổn định đường tiêu hóa.</li>
+                  <li><strong>Nước Hydrogen Quantum:</strong> Uống <strong>1 – 2 túi/ngày</strong> để bù nước &amp; điện giải nhanh.</li>
+                  <li><strong>Dinh dưỡng (VHealth) + Đạm (TopaPro) + Genecel® Max:</strong> Giữ sức &amp; tăng miễn dịch đường ruột.</li>
+                </ul>
+              </div>
+              <div class="sleep-box" style="background:#fff">
+                <strong style="color:var(--primary-dark)">🥣 2. Chế độ ăn uống ngay trong ngày</strong>
+                <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text-sec);line-height:1.6">
+                  <li><strong>Ngưng ăn thức ăn thô</strong> để ruột được nghỉ ngơi và hồi phục nhanh.</li>
+                  <li>Trong ngày ưu tiên dùng <strong>dinh dưỡng (VHealth) &amp; đạm (TopaPro)</strong>.</li>
+                  <li>Nếu thèm ăn quá chỉ chọn món nhẹ, <strong>tuyệt đối không dầu mỡ, không chua</strong>.</li>
+                </ul>
+              </div>
+              <div class="sleep-box" style="background:#fff;border-color:var(--gold-border)">
+                <strong style="color:var(--gold)">🔍 3. 2 câu hỏi khai thác nguyên nhân gốc</strong>
+                <ol style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text);line-height:1.6">
+                  <li><em>“Anh/chị tự đoán là do ăn trúng thức ăn nào đó (vì tiêu hóa chưa khỏe), hay cứ lâu lâu lại bị không rõ từ thức ăn nào?”</em></li>
+                  <li><em>“Từ trước tới giờ, mật độ bị tiêu chảy của anh/chị thế nào vậy?”</em></li>
+                </ol>
+                <div style="margin-top:6px;font-size:11.5px;color:var(--text-muted)">*Lưu ý: Thực phẩm bảo vệ sức khỏe hỗ trợ tiêu hóa &amp; bù nước; nếu tiêu chảy kéo dài, sốt cao hoặc mất nước nặng cần thăm khám bác sĩ kịp thời.</div>
+              </div>
+            </div>
+          </div>
+
           <div class="qa-card">
             <div class="qa-q">3. "Sản phẩm Vinalink có thực sự tốt không? So với sản phẩm Mỹ thì sao?"</div>
             <p class="qa-a">Không cần tranh cãi lời qua tiếng lại: <strong>muốn biết tốt hay không, bạn cứ trực tiếp trải nghiệm rồi tự cảm nhận!</strong> Khi chia sẻ bán lẻ, hãy nói nhẹ nhàng: <em>"Chị cứ trải nghiệm liên tục <strong>7 ngày</strong> nha, rồi chị tự cảm nhận sản phẩm này so với sản phẩm Mỹ chị đang dùng. Đây không phải <strong>ăn cho ngon</strong>, mà là <strong>ăn cho khỏe</strong> — đặc biệt tính năng <strong>đào thải độc tố</strong> rất tốt luôn!"</em></p>
@@ -1507,6 +1541,18 @@
             "7️⃣ Hệ thống đào tạo (Chữ HOW — 30%): Gần 500 năm tuổi nghề dẫn dắt từ con số 0!\n\n" +
             "📺 Xem video đầy đủ: https://www.youtube.com/watch?v=B6Il2fkpZpE\n" +
             "📚 Đọc bản tóm tắt chi tiết: https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#why-vinalink-7",
+          diarrheaCare:
+            "🩺 HƯỚNG DẪN CHĂM SÓC KHI BỊ TIÊU CHẢY (BỘ HỖ TRỢ TIÊU HÓA VINALINK):\n\n" +
+            "1️⃣ Sản phẩm hỗ trợ trong ngày:\n" +
+            "• Viên Đại Tràng (LacttoCol): uống liều cao nhất theo hướng dẫn 4 viên/ngày để ổn định đường tiêu hóa.\n" +
+            "• Nước Hydrogen Quantum: uống 1–2 túi/ngày để bù nước & điện giải.\n" +
+            "• Bổ sung Dinh dưỡng (VHealth), Đạm (TopaPro) và Genecel® Max để giữ sức.\n\n" +
+            "2️⃣ Chế độ ăn uống hôm nay:\n" +
+            "• Ngưng ăn thức ăn thô; ưu tiên dùng dinh dưỡng & đạm.\n" +
+            "• Nếu thèm ăn quá chỉ chọn món không dầu mỡ, không chua.\n\n" +
+            "3️⃣ Hỏi thêm để chăm sóc tận gốc:\n" +
+            "• Anh/chị tự đoán do ăn trúng thức ăn nào đó (tiêu hóa chưa khỏe), hay lâu lâu lại bị không rõ từ món nào?\n" +
+            "• Từ trước tới giờ mật độ bị tiêu chảy của anh/chị thế nào vậy ạ?",
         };
         const text = templates[key] || "";
         try {
