@@ -754,11 +754,111 @@
               <div class="learn-pillar-card" style="background:var(--primary-soft);border-color:var(--primary-border)">
                 <strong style="font-size:13.5px;color:var(--primary-dark)">✅ Quy trình học để ra kết quả ngay:</strong>
                 <div style="font-size:12.5px;color:var(--text-sec)">
-                  1. Xem hết video <em>Phòng họp cá nhân của EMC</em>.<br />
+                  1. Xem hết 2 video: <em>Phòng họp EMC</em> &amp; <em>WHY VINALINK (7 Lý do)</em>.<br />
                   2. Ghi 3 ý đắt giá nhất gửi cho anh Khoa.<br />
                   3. Vào link To-Do riêng của bạn để <strong>tick hoàn thành</strong> &amp; bắt đầu mời người đến ngồi nghe!
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Kiến thức chuyên sâu từ Video WHY VINALINK (30/12/2026 - Nguyễn Hoàng Thái) -->
+          <div class="why7-box" id="why-vinalink-7">
+            <div class="why7-top">
+              <div class="yt-player-wrap" style="border-radius:14px;overflow:hidden;border:1.5px solid var(--gold-border)" data-yt-id="B6Il2fkpZpE" title="Bấm để xem video WHY VINALINK — GĐ Đào tạo Nguyễn Hoàng Thái (30/12/2026)">
+                <img src="https://i.ytimg.com/vi/B6Il2fkpZpE/hqdefault.jpg" alt="WHY VINALINK 30/12/2026 — GĐ Đào tạo Nguyễn Hoàng Thái (SUNHA SYSTEM)" loading="lazy" />
+                <span class="yt-badge-top">🌟 WHY VINALINK · 30/12/2026</span>
+                <button type="button" class="yt-play-btn" aria-label="Phát video WHY VINALINK">▶</button>
+              </div>
+              <div>
+                <div class="sec-kicker" style="margin-bottom:6px">Kiến thức cốt lõi dự án · GĐ Đào Tạo Nguyễn Hoàng Thái (SUNHA SYSTEM)</div>
+                <h3 style="margin:0 0 6px;font-size:19px;font-weight:800;color:var(--text)">🌟 WHY VINALINK: 7 Lý Do Trọn Vẹn Chọn Vinalink Group</h3>
+                <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-sec)">
+                  Đúc kết từ buổi đào tạo đặc biệt 101 phút cuối năm <strong>30/12/2026</strong>: <strong>6 chữ WHY (70% nền tảng lựa chọn) + 1 chữ HOW (30% quyết định thành bại)</strong> để xây niềm tin thật <em>sâu và dày</em> khi bước vào năm 2027!
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <a class="lk-btn lk-btn-primary" href="https://www.youtube.com/watch?v=B6Il2fkpZpE" target="_blank" rel="noopener noreferrer">▶️ Xem trọn video trên YouTube</a>
+                  <button type="button" class="lk-btn lk-btn-gold" data-copy-combo="whyVinalink7">📋 Copy tóm tắt 7 Lý Do gửi F1</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="why7-apple-quote">
+              <strong>🍎 Bài học mở đầu — “Quả Táo Bổ Ngang &amp; Ngôi Sao Bên Trong”:</strong> Quen bổ dọc quả táo cả đời ta sẽ chẳng bao giờ thấy ngôi sao ẩn bên trong — chỉ cần đổi góc nhìn <strong>bổ ngang quả táo</strong>, ngôi sao tuyệt đẹp đã có sẵn từ lâu liền hiện ra! <em>“Nỗ lực giúp ta tiến về phía trước, nhưng <strong>LỰA CHỌN</strong> mới quyết định ta đi về đâu. Chọn sai thì càng chăm chỉ, cái sai càng lớn lên — luôn nhớ thứ tự: <strong>ĐÚNG → ĐỦ → ĐỀU</strong>!”</em>
+            </div>
+
+            <div class="why7-grid">
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">1</span>
+                  <div class="why7-title">Đối tác &amp; Thuyền trưởng: Chủ tịch Nguyễn Xuân Hoàng</div>
+                </div>
+                <p style="margin:0"><strong>“Làm gì không quan trọng bằng LÀM VỚI AI!”</strong> Dược sĩ, nguyên Phó TGĐ Dược Nam Hà; năm <strong>2002</strong> dự đại hội tại Mỹ đã nhìn trước 20 năm khi VN chưa có 1 hộp TPCN nào: <em>thuốc tây chỉ cứu bệnh không chữa tận gốc, chỉ thảo dược tự nhiên mới chăm sóc sức khỏe từ gốc</em>. Sáng lập hệ sinh thái <strong>IMC</strong> (Nga Phụ Khang, Cốt Thoái Vương, Tràng Phục Linh, Hoàng Thống Phong...), đồng sáng lập Hiệp hội &amp; Viện Nghiên cứu TPCN Việt Nam. Người ký hợp đồng trực tiếp với bạn chính là một tỷ phú giàu tình yêu dải đất hình chữ S!</p>
+              </article>
+
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">2</span>
+                  <div class="why7-title">Pháp lý &amp; Mô hình: Công ty 100% Việt Nam DUY NHẤT có giấy phép</div>
+                </div>
+                <p style="margin:0">Giữ vững giấy phép Direct Selling / MLM suốt <strong>20 năm</strong>, đạt chỉ số tín nhiệm rất cao của Bộ Công Thương (<em>“ở Việt Nam, hợp pháp là một loại đẳng cấp!”</em>). Minh chứng sống từ chị <strong>Nguyễn Hoàng Thái</strong> (3 đời giảng viên đại học, “tờ giấy trắng kinh doanh”, lương 700k → 3tr sau 10 năm đi dạy; sang MLM 7 năm đạt thu nhập hàng tỷ). Bí mật <strong>“Kết bè tạo phúc → Chia sẻ lộc tài”</strong>: kết nối con người để cùng hưởng lộc kinh doanh của nhau!</p>
+              </article>
+
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">3</span>
+                  <div class="why7-title">Giá trị thương hiệu &amp; Đạo lý: “Mua hàng Việt Nam là yêu nước!”</div>
+                </div>
+                <p style="margin:0">Bài học Nhật Bản vực dậy sau Thế chiến II nhờ tinh thần <em>“Tiêu dùng hàng Nhật là yêu nước Nhật”</em>. Hàng trăm chiếc cúp giải thưởng 20 năm của Vinalink chỉ là biểu hiện bên ngoài của <strong>chiếc cúp thật đặt trong trái tim người tiêu dùng</strong>. Thời đại mới thể hiện lòng yêu nước bằng việc ủng hộ doanh nghiệp Việt đưa tinh hoa thảo dược Việt ra thế giới!</p>
+              </article>
+
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">4</span>
+                  <div class="why7-title">Hệ sinh thái khép kín → 5 đối tượng người Việt cùng hưởng lợi</div>
+                </div>
+                <p style="margin:0">Khép kín từ <strong>Vùng nguyên liệu Việt → Viện Nghiên cứu → Nhà máy → Hệ thống Vinalink</strong> (không đứt gãy ngay cả thời Covid, ổn định giá gần 20 năm). Mỗi hộp sản phẩm bán ra tạo thu nhập cho đủ <strong>5 đối tượng người Việt</strong> (khác hẳn bán hàng thuê cho công ty ngoại):</p>
+                <div class="why7-pills">
+                  <span class="why7-pill">1. Nông dân trồng thảo dược</span>
+                  <span class="why7-pill">2. Nhà khoa học Viện NC</span>
+                  <span class="why7-pill">3. Công nhân nhà máy</span>
+                  <span class="why7-pill">4. ~200 nhân sự trụ sở</span>
+                  <span class="why7-pill">5. NPP &amp; Người tiêu dùng</span>
+                </div>
+              </article>
+
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">5</span>
+                  <div class="why7-title">Hệ thống sản phẩm độc bản — 4 Trụ Cột Sức Khỏe</div>
+                </div>
+                <p style="margin:0"><em>“Sức khỏe là tài sản của cả gia đình, nhiều thế hệ &amp; quốc gia; ta chỉ chết khi hệ miễn dịch suy kiệt!”</em> Mọi sản phẩm Vinalink đều tích hợp <strong>Delta-Immune</strong> độc quyền (do <strong>TS. sinh học Hoàng Xuân Ba</strong> cống hiến kết hợp thảo dược Việt) hướng tới trọn bộ 4 trụ cột:</p>
+                <div class="why7-pills">
+                  <span class="why7-pill">🛡️ 1. Hệ Miễn Dịch (Delta-Immune · Genecel)</span>
+                  <span class="why7-pill">💪 2. Giữ Cơ bằng Đạm sạch (TopaPro)</span>
+                  <span class="why7-pill">🌿 3. Thải độc tuần hoàn (Green Quantum)</span>
+                  <span class="why7-pill">⚡ 4. Năng lượng não (CapheLink)</span>
+                </div>
+              </article>
+
+              <article class="why7-card">
+                <div class="why7-head">
+                  <span class="why7-num">6</span>
+                  <div class="why7-title">Chính sách trả thưởng văn minh (“Văn minh = Phù hợp người Việt!”)</div>
+                </div>
+                <p style="margin:0"><em>“Sản phẩm tạo sức khỏe — <strong>Chính sách tạo hành vi</strong>, hành vi tạo thói quen, thói quen quyết định cuộc đời!”</em> Không tạo áp lực ép doanh số kiểu Mỹ khiến nhà đầy hàng không có tiền. Vinalink có <strong>mức năng động thấp nhất Việt Nam</strong>, tách 2 sơ đồ bán hàng &amp; hệ thống, <strong>cộng dồn tích lũy vĩnh viễn không reset</strong>, lên danh hiệu không bị tụt, nén đời nén tầng vô tận. <em>“Ở Vinalink mà còn không làm được hệ thống thì đừng sang nơi nào khác!”</em></p>
+              </article>
+
+              <article class="why7-card full">
+                <div class="why7-head">
+                  <span class="why7-num">7</span>
+                  <div class="why7-title">Lý do #7 (Chữ HOW — 30% Quyết Định Thành Bại): Hệ Thống Giáo Dục, Đào Tạo &amp; Sự Kiện Đẳng Cấp</div>
+                </div>
+                <p style="margin:0">
+                  6 lý do trên là <strong>WHY (70% — bối cảnh giống nhau cho tất cả mọi người)</strong>. Lý do #7 giải đáp câu hỏi <em>“Tôi có làm được không?”</em> nhờ dàn lãnh đạo tổng cộng <strong>gần 500 năm tuổi nghề</strong> (Chủ tịch Hoàng, GĐ Đào tạo Nguyễn Hoàng Thái, Blue Diamond Nguyễn Thị Bích Hằng, Vũ Quang Huân, Vũ Trọng Kiên, Jenny, hệ thống EMC / SUNHA...) cầm tay chỉ việc từ con số 0! Thu nhập 10–15 triệu, 100 triệu hay 1 tỷ/tháng đều khả thi — khác nhau nằm ở chữ <strong>HOW</strong> (vào Zoom đúng giờ, học thật, hành động thật).<br />
+                  <span style="color:#fde047;font-weight:700">✨ 3 điều tâm đắc mang vào năm 2027:</span> Xây dựng tập thể giá trị · Tạo môi trường xứng đáng để người khác muốn tìm hiểu · Đóng góp mảnh ghép tỏa sáng của chính mình vào bức tranh Vinalink!
+                </p>
+              </article>
             </div>
           </div>
         </div>
@@ -1395,6 +1495,18 @@
             "6. Nếu như có 1 cơ hội tạo ra 1 thu nhập thêm để anh/chị dùng sản phẩm miễn phí thì anh/chị thấy sao?\n" +
             "7. Ở HBL / Amway có giúp anh/chị điều này chưa?\n" +
             "8. Anh/chị có muốn điều này không?",
+          whyVinalink7:
+            "🌟 WHY VINALINK — 7 LÝ DO TRỌN VẸN CHỌN VINALINK GROUP (GĐ Đào Tạo Nguyễn Hoàng Thái · 30/12/2026):\n\n" +
+            "🍎 Quả táo bổ ngang: Lựa chọn quan trọng hơn nỗ lực (ĐÚNG → ĐỦ → ĐỀU)!\n" +
+            "1️⃣ Đối tác: Chủ tịch Nguyễn Xuân Hoàng (Hệ sinh thái IMC, nhìn trước 20 năm về thảo dược Việt).\n" +
+            "2️⃣ Pháp lý & Mô hình: Công ty 100% vốn Việt Nam DUY NHẤT có giấy phép MLM 20 năm (Kết bè tạo phúc → Chia sẻ lộc tài).\n" +
+            "3️⃣ Đạo lý yêu nước: Mua sắm hàng Việt Nam là yêu nước!\n" +
+            "4️⃣ Hệ sinh thái khép kín: 1 hộp sản phẩm bán ra tạo thu nhập cho 5 đối tượng người Việt (Nông dân · Nhà khoa học · Công nhân · Nhân sự · NPP).\n" +
+            "5️⃣ Sản phẩm 4 trụ cột: Miễn dịch độc quyền Delta-Immune (Genecel) · Đạm sạch giữ cơ (TopaPro) · Thải độc tuần hoàn (Green Quantum) · Năng lượng não (CapheLink).\n" +
+            "6️⃣ Chính sách trả thưởng văn minh: Năng động thấp nhất VN, cộng dồn vĩnh viễn không reset, lên danh hiệu không tụt.\n" +
+            "7️⃣ Hệ thống đào tạo (Chữ HOW — 30%): Gần 500 năm tuổi nghề dẫn dắt từ con số 0!\n\n" +
+            "📺 Xem video đầy đủ: https://www.youtube.com/watch?v=B6Il2fkpZpE\n" +
+            "📚 Đọc bản tóm tắt chi tiết: https://vinalink.khoachaybo.com/lien-ket-nhiem-mau#why-vinalink-7",
         };
         const text = templates[key] || "";
         try {
@@ -1407,17 +1519,20 @@
           document.execCommand("copy");
           ta.remove();
         }
-        showToast(key === "emcVideo" ? "🎓 Đã copy link video học dự án gửi F1!" : "💬 Đã copy mẫu tin gửi Zalo!");
+        showToast(
+          key === "emcVideo" || key === "whyVinalink7"
+            ? "🎓 Đã copy kiến thức & link video học dự án gửi F1!"
+            : "💬 Đã copy mẫu tin gửi Zalo!"
+        );
       };
     });
 
-    const ytWrap = document.getElementById("emc-yt-player");
-    if (ytWrap) {
+    document.querySelectorAll("[data-yt-id]").forEach((ytWrap) => {
       ytWrap.onclick = () => {
         const ytId = ytWrap.dataset.ytId || "T02R4puzUk4";
-        ytWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="Phòng họp cá nhân của EMC" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+        ytWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="Video đào tạo Vinalink EMC" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       };
-    }
+    });
   }
 
   const topCopy = document.getElementById("btn-copy-lk-link");
