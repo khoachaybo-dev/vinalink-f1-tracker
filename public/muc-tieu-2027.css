@@ -601,6 +601,152 @@ section[id] { scroll-margin-top: 112px; }
   color: #fff;
 }
 
+/* ============================================================================
+   Ambassador Visual Org Tree (Real Names + Open Slots)
+   ============================================================================ */
+.tree-root-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.tree-root-node {
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #042f2e 0%, #065f37 100%);
+  color: #fff;
+  border: 2px solid #fde047;
+  box-shadow: 0 10px 24px rgba(6, 95, 55, 0.25);
+  text-align: center;
+  min-width: 280px;
+}
+
+.tree-connector-v {
+  width: 2px;
+  height: 18px;
+  background: var(--primary-border);
+}
+
+.tree-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+
+.tree-branch-col {
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tree-branch-col.left {
+  border-top: 4px solid #0284c7;
+}
+
+.tree-branch-col.right {
+  border-top: 4px solid #7c3aed;
+}
+
+.tree-branch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.tree-node {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 12.8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tree-node.gold {
+  background: #fffef2;
+  border: 1.5px solid var(--gold-border);
+}
+
+.tree-node.real {
+  border-left: 4px solid var(--primary);
+}
+
+.tree-node.open-slot {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px dashed #94a3b8;
+  color: var(--text-muted);
+}
+
+.tree-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tree-children {
+  margin-left: 16px;
+  padding-left: 12px;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.amb-ladder-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.amb-step {
+  padding: 11px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+}
+
+.amb-step.crown {
+  background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+  border: 1.5px solid var(--gold-border);
+}
+
+.recruit-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.recruit-kpi {
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+}
+
+.recruit-kpi.gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
 .mt-footer {
   border-top: 1px solid var(--border);
   background: #fff;
@@ -625,8 +771,11 @@ section[id] { scroll-margin-top: 112px; }
 @media (max-width: 860px) {
   .milestones-3,
   .action-3,
-  .basis-grid { grid-template-columns: 1fr; }
-  .baseline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .basis-grid,
+  .tree-branches { grid-template-columns: 1fr; }
+  .baseline-grid,
+  .recruit-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amb-ladder-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
